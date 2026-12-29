@@ -10,11 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        html, body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            overflow-x: hidden;
-        }
+        html, body { font-family: 'Inter', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @media print {
@@ -38,17 +34,11 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight truncate">CatatUang</h1>
-                    <button type="button" id="syncStatusBtn" class="text-[11px] text-slate-500 hover:text-emerald-700 leading-tight truncate block text-left cursor-pointer">
-                        Memeriksa sesi login...
-                    </button>
+                    <p id="syncStatusText" class="text-[11px] text-amber-600 font-semibold leading-tight truncate">Menghubungkan ke Firestore...</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button type="button" id="btnAuthAction"
-                    class="p-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition text-xs font-semibold cursor-pointer">
-                    Login
-                </button>
                 <button type="button" id="btnPrint" title="Cetak / Simpan PDF"
                     class="p-2 sm:px-3 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,9 +95,7 @@
         <section id="formSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 transition-all no-print">
             <div class="flex items-center justify-between gap-2">
                 <h2 id="formTitle" class="text-sm sm:text-base font-bold text-slate-900">Catat Transaksi Baru</h2>
-                <button type="button" id="btnCancelEdit" class="hidden text-xs font-bold text-red-600 hover:underline shrink-0 cursor-pointer">
-                    Batal Edit
-                </button>
+                <button type="button" id="btnCancelEdit" class="hidden text-xs font-bold text-red-600 hover:underline shrink-0 cursor-pointer">Batal Edit</button>
             </div>
 
             <form id="transactionForm" class="space-y-4">
@@ -180,23 +168,14 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">Persentase per Pengguna</h2>
                 <div class="flex bg-slate-100 p-1 rounded-xl no-print shrink-0">
-                    <button type="button" id="chartTabExpense"
-                        class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-orange-500 text-white shadow-sm transition cursor-pointer">
-                        Persentase Pengeluaran
-                    </button>
-                    <button type="button" id="chartTabIncome"
-                        class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-800 transition cursor-pointer">
-                        Persentase Pemasukan
-                    </button>
+                    <button type="button" id="chartTabExpense" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-orange-500 text-white shadow-sm transition cursor-pointer">Persentase Pengeluaran</button>
+                    <button type="button" id="chartTabIncome" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-800 transition cursor-pointer">Persentase Pemasukan</button>
                 </div>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                 <div class="relative w-full h-56 sm:h-64 flex items-center justify-center">
                     <canvas id="userPieChart"></canvas>
-                    <div id="emptyPieState" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400 font-medium text-center px-4">
-                        Belum ada data pada periode ini
-                    </div>
+                    <div id="emptyPieState" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400 font-medium text-center px-4">Belum ada data pada periode ini</div>
                 </div>
                 <div id="pieLegendContainer" class="flex flex-col gap-2"></div>
             </div>
@@ -210,7 +189,6 @@
                 </div>
                 <div id="topExpenseList" class="space-y-2"></div>
             </div>
-
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 min-w-0">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-emerald-600">Top 3 Pemasukan Terbanyak</h3>
@@ -222,9 +200,7 @@
 
         <section class="space-y-3 print-full">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-slate-900">
-                    Riwayat Transaksi <span id="txCountBadge" class="text-xs font-semibold text-slate-500">(0)</span>
-                </h2>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Riwayat Transaksi <span id="txCountBadge" class="text-xs font-semibold text-slate-500">(0)</span></h2>
                 <select id="sortOrder" class="no-print text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
                     <option value="newest">Terbaru</option>
                     <option value="oldest">Terlama</option>
@@ -232,54 +208,18 @@
                     <option value="lowest">Nominal Terkecil</option>
                 </select>
             </div>
-
             <div class="relative no-print">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
                 <input type="text" id="searchInput" placeholder="Cari catatan, nama pengguna, atau nominal..."
-                    class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm">
+                    class="w-full pl-4 pr-9 py-2.5 text-sm rounded-xl bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm">
                 <button type="button" id="btnClearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-lg leading-none cursor-pointer">&times;</button>
             </div>
-
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 no-print">
                 <div id="typeFilterContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
                 <div id="userFilterContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar sm:ml-auto pb-0.5"></div>
             </div>
-
             <div id="transactionList" class="space-y-2.5"></div>
         </section>
-
     </main>
-
-    <!-- Modal Login Keluarga -->
-    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-bold text-slate-900">Login Akun Keluarga</h3>
-                    <p class="text-[11px] text-slate-500">Masuk untuk melihat &amp; sinkronisasi data Firestore</p>
-                </div>
-                <button type="button" id="btnCloseLoginModal" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer">&times;</button>
-            </div>
-            <form id="loginForm" class="space-y-3">
-                <div>
-                    <label for="loginEmail" class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
-                    <input type="email" id="loginEmail" required placeholder="keluarga@email.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-                <div>
-                    <label for="loginPassword" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-                <button type="submit" id="btnSubmitLogin"
-                    class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer">
-                    Masuk &amp; Sinkronkan
-                </button>
-            </form>
-        </div>
-    </div>
 
     <!-- Modals -->
     <div id="dataModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
@@ -289,23 +229,12 @@
                 <button type="button" id="btnCloseDataModal" class="text-slate-400 hover:text-slate-600 text-xl leading-none cursor-pointer">&times;</button>
             </div>
             <div class="space-y-2">
-                <button type="button" id="btnExportCSV" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-between transition border border-emerald-200 cursor-pointer">
-                    <span>Export Laporan ke CSV (Excel)</span><span>&darr;</span>
-                </button>
-                <button type="button" id="btnBackupJSON" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-between transition border border-blue-200 cursor-pointer">
-                    <span>Backup Data Lengkap (JSON)</span><span>&darr;</span>
-                </button>
-                <label class="w-full cursor-pointer py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-between transition border border-slate-200">
-                    <span>Restore Data dari JSON</span><span>&uarr;</span>
-                    <input type="file" id="restoreJsonInput" accept=".json,application/json" class="hidden">
-                </label>
+                <button type="button" id="btnExportCSV" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-between transition border border-emerald-200 cursor-pointer"><span>Export Laporan ke CSV (Excel)</span><span>&darr;</span></button>
+                <button type="button" id="btnBackupJSON" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-between transition border border-blue-200 cursor-pointer"><span>Backup Data Lengkap (JSON)</span><span>&darr;</span></button>
+                <label class="w-full cursor-pointer py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-between transition border border-slate-200"><span>Restore Data dari JSON</span><span>&uarr;</span><input type="file" id="restoreJsonInput" accept=".json,application/json" class="hidden"></label>
                 <hr class="my-2 border-slate-200">
-                <button type="button" id="btnResetSample" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-between transition border border-amber-200 cursor-pointer">
-                    <span>Muat Ulang Data Contoh (Lokal)</span><span>&#8635;</span>
-                </button>
-                <button type="button" id="btnResetEmpty" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-between transition border border-red-200 cursor-pointer">
-                    <span>Kosongkan Data Lokal</span><span>&#128465;</span>
-                </button>
+                <button type="button" id="btnResetSample" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-between transition border border-amber-200 cursor-pointer"><span>Muat Ulang Cache Lokal</span><span>&#8635;</span></button>
+                <button type="button" id="btnResetEmpty" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-between transition border border-red-200 cursor-pointer"><span>Kosongkan Cache Lokal</span><span>&#128465;</span></button>
             </div>
         </div>
     </div>
@@ -337,9 +266,7 @@
         </div>
     </div>
 
-    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg no-print pointer-events-none">
-        Berhasil
-    </div>
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg no-print pointer-events-none">Berhasil</div>
 
     <script>
         (function () {
@@ -361,101 +288,55 @@
                 filterUser: 'Semua',
                 searchQuery: '',
                 sortOrder: 'newest',
-                cloudEnabled: false,
-                isAuthenticated: false
+                cloudReady: false
             };
 
             let pieChartInstance = null;
             let pendingConfirmCallback = null;
 
-            function getDefaultSampleData() {
-                return [
-                    { id: '1764550800001', type: 'income', amount: 3500000, user: 'Purnomo', note: 'Fee proyek desain web', date: '2026-12-03', receipt: null },
-                    { id: '1764637200002', type: 'expense', amount: 1250000, user: 'Farah', note: 'Belanja bulanan supermarket', date: '2026-12-05', receipt: null },
-                    { id: '1764723600003', type: 'expense', amount: 650000, user: 'Purnomo', note: 'Bayar listrik & internet rumah', date: '2026-12-08', receipt: null },
-                    { id: '1764896400004', type: 'income', amount: 1750000, user: 'Farah', note: 'Untung jualan kue akhir pekan', date: '2026-12-12', receipt: null },
-                    { id: '1765069200005', type: 'expense', amount: 420000, user: 'Zayd', note: 'Buku pelajaran & alat tulis', date: '2026-12-15', receipt: null },
-                    { id: '1765242000006', type: 'expense', amount: 185000, user: 'Maryam', note: 'Jajan & es krim keluarga', date: '2026-12-19', receipt: null },
-                    { id: '1765414800007', type: 'expense', amount: 310000, user: 'Purnomo', note: 'Isi BBM & servis ringan motor', date: '2026-12-22', receipt: null }
-                ];
-            }
-
             function formatRupiah(num) {
                 const sign = num < 0 ? '-' : '';
                 return sign + 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.abs(Math.round(num)));
             }
-
-            function parseNumberFromInput(str) {
-                return parseInt(String(str || '').replace(/[^\d]/g, ''), 10) || 0;
-            }
-
+            function parseNumberFromInput(str) { return parseInt(String(str || '').replace(/[^\d]/g, ''), 10) || 0; }
             function getTodayISO() {
                 const now = new Date();
-                const offset = now.getTimezoneOffset() * 60000;
-                return new Date(now - offset).toISOString().slice(0, 10);
+                return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
             }
-
             function formatDateID(isoDate) {
                 if (!isoDate) return '-';
-                const parts = isoDate.split('-');
-                if (parts.length !== 3) return isoDate;
-                const [y, m, d] = parts;
+                const [y, m, d] = isoDate.split('-');
                 return `${parseInt(d, 10)} ${MONTH_NAMES_ID[parseInt(m, 10) - 1] || m} ${y}`;
             }
-
-            function escapeHtml(text) {
-                const div = document.createElement('div');
-                div.textContent = text;
-                return div.innerHTML;
-            }
-
+            function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
             function showToast(msg) {
                 const el = document.getElementById('toast');
-                el.textContent = msg;
-                el.classList.remove('hidden');
+                el.textContent = msg; el.classList.remove('hidden');
                 clearTimeout(window._toastTimer);
-                window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+                window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
             }
-
             function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
             function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
-
             function getTransactionsByPeriod() {
-                if (state.filterPeriod === 'all') return state.transactions;
-                return state.transactions.filter(tx => tx.date && tx.date.startsWith(state.filterPeriod));
+                return state.filterPeriod === 'all' ? state.transactions : state.transactions.filter(tx => tx.date && tx.date.startsWith(state.filterPeriod));
             }
-
-            function loadLocalData() {
+            function loadLocalCache() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
                         const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed.transactions)) {
-                            state.transactions = parsed.transactions;
-                            return;
-                        }
+                        if (Array.isArray(parsed.transactions)) state.transactions = parsed.transactions;
                     }
-                    state.transactions = getDefaultSampleData();
-                    saveLocalData();
-                } catch {
-                    state.transactions = getDefaultSampleData();
-                }
+                } catch {}
             }
-
-            function saveLocalData() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ transactions: state.transactions }));
-                } catch {
-                    showToast('Penyimpanan lokal penuh!');
-                }
+            function saveLocalCache() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ transactions: state.transactions })); } catch {}
             }
 
             function renderPeriodOptions() {
                 const select = document.getElementById('periodFilter');
                 const monthsSet = new Set();
-                state.transactions.forEach(tx => {
-                    if (tx.date && tx.date.length >= 7) monthsSet.add(tx.date.slice(0, 7));
-                });
+                state.transactions.forEach(tx => { if (tx.date && tx.date.length >= 7) monthsSet.add(tx.date.slice(0, 7)); });
                 const months = Array.from(monthsSet).sort().reverse();
                 const currentVal = state.filterPeriod;
                 select.innerHTML = `<option value="all">Semua Bulan</option>` + months.map(m => {
@@ -471,11 +352,9 @@
                 const totalIncome = periodTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
                 const totalExpense = periodTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
                 const netBalance = totalIncome - totalExpense;
-
                 const netEl = document.getElementById('netBalanceDisplay');
                 const noteEl = document.getElementById('balanceNote');
                 netEl.textContent = formatRupiah(netBalance);
-
                 if (netBalance < 0) {
                     netEl.className = 'text-2xl sm:text-3xl font-extrabold text-red-600 mt-1 break-words';
                     noteEl.textContent = 'Peringatan: Sisa saldo minus!';
@@ -485,7 +364,6 @@
                     noteEl.textContent = 'Total Pemasukan − Total Pengeluaran';
                     noteEl.className = 'text-xs text-slate-500 mt-0.5';
                 }
-
                 document.getElementById('totalIncomeDisplay').textContent = '+ ' + formatRupiah(totalIncome);
                 document.getElementById('totalExpenseDisplay').textContent = '- ' + formatRupiah(totalExpense);
             }
@@ -503,10 +381,7 @@
                     btn.style.borderColor = isSelected ? color : '#e2e8f0';
                     btn.style.color = isSelected ? '#ffffff' : '#334155';
                     btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${isSelected ? '#ffffff' : color};"></span>${user}`;
-                    btn.addEventListener('click', () => {
-                        state.selectedUser = user;
-                        renderUserSelectors();
-                    });
+                    btn.addEventListener('click', () => { state.selectedUser = user; renderUserSelectors(); });
                     container.appendChild(btn);
                 });
             }
@@ -515,27 +390,16 @@
                 const incomeBtn = document.getElementById('typeIncomeBtn');
                 const expenseBtn = document.getElementById('typeExpenseBtn');
                 const submitBtn = document.getElementById('btnSubmitTransaction');
-                const amountInput = document.getElementById('amountInput');
-                const dateInput = document.getElementById('dateInput');
                 const hint = document.getElementById('incomeUserHint');
-
                 if (state.currentType === 'income') {
-                    incomeBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-150 bg-emerald-600 text-white shadow-sm cursor-pointer';
-                    expenseBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-150 text-slate-600 hover:bg-slate-200/70 cursor-pointer';
-                    submitBtn.className = 'w-full py-3 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2 cursor-pointer';
-                    amountInput.classList.remove('focus:ring-orange-500');
-                    amountInput.classList.add('focus:ring-emerald-500');
-                    dateInput.classList.remove('focus:ring-orange-500');
-                    dateInput.classList.add('focus:ring-emerald-500');
+                    incomeBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer';
+                    expenseBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-200/70 cursor-pointer';
+                    submitBtn.className = 'w-full py-3 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm cursor-pointer';
                     hint.classList.remove('hidden');
                 } else {
-                    expenseBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-150 bg-orange-500 text-white shadow-sm cursor-pointer';
-                    incomeBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-150 text-slate-600 hover:bg-slate-200/70 cursor-pointer';
-                    submitBtn.className = 'w-full py-3 rounded-xl font-bold text-sm text-white bg-orange-500 hover:bg-orange-600 active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2 cursor-pointer';
-                    amountInput.classList.remove('focus:ring-emerald-500');
-                    amountInput.classList.add('focus:ring-orange-500');
-                    dateInput.classList.remove('focus:ring-emerald-500');
-                    dateInput.classList.add('focus:ring-orange-500');
+                    expenseBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold bg-orange-500 text-white shadow-sm cursor-pointer';
+                    incomeBtn.className = 'flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-200/70 cursor-pointer';
+                    submitBtn.className = 'w-full py-3 rounded-xl font-bold text-sm text-white bg-orange-500 hover:bg-orange-600 transition shadow-sm cursor-pointer';
                     hint.classList.add('hidden');
                 }
                 renderUserSelectors();
@@ -543,90 +407,35 @@
 
             function renderPieChart() {
                 const isExpense = state.chartType === 'expense';
-                const tabExp = document.getElementById('chartTabExpense');
-                const tabInc = document.getElementById('chartTabIncome');
+                document.getElementById('chartTabExpense').className = isExpense ? 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-orange-500 text-white shadow-sm cursor-pointer' : 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 cursor-pointer';
+                document.getElementById('chartTabIncome').className = !isExpense ? 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 text-white shadow-sm cursor-pointer' : 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 cursor-pointer';
 
-                tabExp.className = isExpense
-                    ? 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-orange-500 text-white shadow-sm transition cursor-pointer'
-                    : 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-800 transition cursor-pointer';
-                tabInc.className = !isExpense
-                    ? 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer'
-                    : 'px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-800 transition cursor-pointer';
-
-                const periodTx = getTransactionsByPeriod();
-                const filteredByType = periodTx.filter(tx => tx.type === state.chartType);
+                const periodTx = getTransactionsByPeriod().filter(tx => tx.type === state.chartType);
                 const targetUsers = isExpense ? USERS : INCOME_CHART_USERS;
-
-                const totalsByUser = targetUsers.map(user => ({
-                    user,
-                    total: filteredByType.filter(tx => tx.user === user).reduce((s, tx) => s + tx.amount, 0)
-                }));
-
-                const grandTotal = totalsByUser.reduce((s, item) => s + item.total, 0);
-                const emptyState = document.getElementById('emptyPieState');
-                const legendContainer = document.getElementById('pieLegendContainer');
+                const totals = targetUsers.map(user => ({ user, total: periodTx.filter(tx => tx.user === user).reduce((s, tx) => s + tx.amount, 0) }));
+                const grandTotal = totals.reduce((s, i) => s + i.total, 0);
                 const canvas = document.getElementById('userPieChart');
+                const emptyState = document.getElementById('emptyPieState');
+                const legend = document.getElementById('pieLegendContainer');
 
                 if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
-
                 if (grandTotal === 0) {
-                    canvas.classList.add('hidden');
-                    emptyState.classList.remove('hidden');
-                    legendContainer.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada data ${isExpense ? 'pengeluaran' : 'pemasukan'} pada periode ini.</p>`;
+                    canvas.classList.add('hidden'); emptyState.classList.remove('hidden');
+                    legend.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada data pada periode ini.</p>`;
                     return;
                 }
-
-                canvas.classList.remove('hidden');
-                emptyState.classList.add('hidden');
-
+                canvas.classList.remove('hidden'); emptyState.classList.add('hidden');
                 if (typeof Chart !== 'undefined') {
                     pieChartInstance = new Chart(canvas.getContext('2d'), {
                         type: 'doughnut',
-                        data: {
-                            labels: totalsByUser.map(i => i.user),
-                            datasets: [{
-                                data: totalsByUser.map(i => i.total),
-                                backgroundColor: totalsByUser.map(i => USER_COLORS[i.user]),
-                                borderWidth: 2,
-                                borderColor: '#ffffff',
-                                hoverOffset: 6
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            cutout: '62%',
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    callbacks: {
-                                        label: (ctx) => {
-                                            const val = ctx.raw || 0;
-                                            return ` ${ctx.label}: ${formatRupiah(val)} (${((val / grandTotal) * 100).toFixed(1)}%)`;
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        data: { labels: totals.map(i => i.user), datasets: [{ data: totals.map(i => i.total), backgroundColor: totals.map(i => USER_COLORS[i.user]), borderWidth: 2, borderColor: '#ffffff' }] },
+                        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false } } }
                     });
                 }
-
-                const sorted = [...totalsByUser].sort((a, b) => b.total - a.total);
-                legendContainer.innerHTML = sorted.map((item, idx) => {
+                const sorted = [...totals].sort((a, b) => b.total - a.total);
+                legend.innerHTML = sorted.map((item, idx) => {
                     const pct = ((item.total / grandTotal) * 100).toFixed(1);
-                    const isTop = idx === 0 && item.total > 0;
-                    return `
-                        <div class="flex items-center justify-between gap-2 text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-100 min-w-0">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${USER_COLORS[item.user]}"></span>
-                                <span class="font-bold text-slate-800 truncate">${item.user}</span>
-                                ${isTop ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">#1</span>` : ''}
-                            </div>
-                            <div class="text-right shrink-0">
-                                <span class="font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">${pct}%</span>
-                                <span class="text-slate-500 text-[11px] ml-1">${formatRupiah(item.total)}</span>
-                            </div>
-                        </div>`;
+                    return `<div class="flex items-center justify-between gap-2 text-xs p-2.5 rounded-xl bg-slate-50 border border-slate-100"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background-color:${USER_COLORS[item.user]}"></span><span class="font-bold">${item.user}</span>${idx === 0 && item.total > 0 ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">#1</span>' : ''}</div><div class="text-right"><span class="font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">${pct}%</span><span class="text-slate-500 text-[11px] ml-1">${formatRupiah(item.total)}</span></div></div>`;
                 }).join('');
             }
 
@@ -634,546 +443,240 @@
                 const periodTx = getTransactionsByPeriod();
                 const topExp = periodTx.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount).slice(0, 3);
                 const topInc = periodTx.filter(t => t.type === 'income').sort((a, b) => b.amount - a.amount).slice(0, 3);
-
-                const renderList = (list, elId, isExpense) => {
-                    const container = document.getElementById(elId);
-                    if (!list.length) {
-                        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Belum ada transaksi.</p>`;
-                        return;
-                    }
-                    container.innerHTML = list.map((tx, idx) => `
-                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100 min-w-0">
-                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                <span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center shrink-0 ${isExpense ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'}">${idx + 1}</span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-[11px] font-bold text-slate-800">${tx.user}</span>
-                                        <span class="text-[10px] text-slate-400">${formatDateID(tx.date)}</span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-500 truncate mt-0.5">${tx.note ? escapeHtml(tx.note) : (isExpense ? 'Pengeluaran' : 'Pemasukan')}</p>
-                                </div>
-                            </div>
-                            <span class="text-xs font-extrabold shrink-0 ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">
-                                ${isExpense ? '- ' : '+ '}${formatRupiah(tx.amount)}
-                            </span>
-                        </div>`).join('');
+                const paint = (list, id, isExp) => {
+                    const el = document.getElementById(id);
+                    if (!list.length) { el.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Belum ada transaksi.</p>`; return; }
+                    el.innerHTML = list.map((tx, idx) => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100"><div class="flex items-center gap-2.5 min-w-0 flex-1"><span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center ${isExp ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'}">${idx + 1}</span><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><span class="text-[11px] font-bold">${tx.user}</span><span class="text-[10px] text-slate-400">${formatDateID(tx.date)}</span></div><p class="text-[11px] text-slate-500 truncate">${tx.note ? escapeHtml(tx.note) : '-'}</p></div></div><span class="text-xs font-extrabold ${isExp ? 'text-orange-600' : 'text-emerald-600'}">${isExp ? '- ' : '+ '}${formatRupiah(tx.amount)}</span></div>`).join('');
                 };
-
-                renderList(topExp, 'topExpenseList', true);
-                renderList(topInc, 'topIncomeList', false);
+                paint(topExp, 'topExpenseList', true);
+                paint(topInc, 'topIncomeList', false);
             }
 
             function renderTypeFilters() {
-                const container = document.getElementById('typeFilterContainer');
-                const types = [{ id: 'all', label: 'Semua' }, { id: 'expense', label: '- Pengeluaran' }, { id: 'income', label: '+ Pemasukan' }];
-                container.innerHTML = '';
-                types.forEach(t => {
+                const c = document.getElementById('typeFilterContainer'); c.innerHTML = '';
+                [{ id: 'all', label: 'Semua' }, { id: 'expense', label: '- Pengeluaran' }, { id: 'income', label: '+ Pemasukan' }].forEach(t => {
                     const active = state.filterType === t.id;
-                    let cls = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-                    if (active) cls = t.id === 'expense' ? 'bg-orange-500 border-orange-500 text-white' : (t.id === 'income' ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-900 border-slate-900 text-white');
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${cls}`;
-                    btn.textContent = t.label;
-                    btn.addEventListener('click', () => { state.filterType = t.id; renderTypeFilters(); renderTransactionList(); });
-                    container.appendChild(btn);
+                    const cls = active ? (t.id === 'expense' ? 'bg-orange-500 border-orange-500 text-white' : (t.id === 'income' ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-900 border-slate-900 text-white')) : 'bg-white border-slate-200 text-slate-600';
+                    const b = document.createElement('button'); b.type = 'button'; b.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${cls}`; b.textContent = t.label;
+                    b.addEventListener('click', () => { state.filterType = t.id; renderTypeFilters(); renderTransactionList(); }); c.appendChild(b);
                 });
             }
 
             function renderUserFilters() {
-                const container = document.getElementById('userFilterContainer');
-                const items = ['Semua', ...USERS];
-                container.innerHTML = '';
-                items.forEach(u => {
+                const c = document.getElementById('userFilterContainer'); c.innerHTML = '';
+                ['Semua', ...USERS].forEach(u => {
                     const active = state.filterUser === u;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    let cls = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-                    if (active && u === 'Semua') cls = 'bg-slate-900 border-slate-900 text-white';
-                    else if (active) { btn.style.backgroundColor = USER_COLORS[u]; btn.style.borderColor = USER_COLORS[u]; btn.style.color = '#ffffff'; cls = ''; }
-                    btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${cls}`;
-                    btn.textContent = u;
-                    btn.addEventListener('click', () => { state.filterUser = u; renderUserFilters(); renderTransactionList(); });
-                    container.appendChild(btn);
+                    const b = document.createElement('button'); b.type = 'button'; b.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${active && u === 'Semua' ? 'bg-slate-900 border-slate-900 text-white' : (!active ? 'bg-white border-slate-200 text-slate-600' : '')}`;
+                    if (active && u !== 'Semua') { b.style.backgroundColor = USER_COLORS[u]; b.style.borderColor = USER_COLORS[u]; b.style.color = '#fff'; }
+                    b.textContent = u; b.addEventListener('click', () => { state.filterUser = u; renderUserFilters(); renderTransactionList(); }); c.appendChild(b);
                 });
             }
 
             function renderTransactionList() {
-                const periodTx = getTransactionsByPeriod();
                 const q = state.searchQuery.toLowerCase();
-                const filtered = periodTx.filter(tx => {
-                    const matchUser = state.filterUser === 'Semua' || tx.user === state.filterUser;
-                    const matchType = state.filterType === 'all' || tx.type === state.filterType;
-                    const matchQuery = !q || (tx.note && tx.note.toLowerCase().includes(q)) || (tx.user && tx.user.toLowerCase().includes(q)) || String(tx.amount).includes(q);
-                    return matchUser && matchType && matchQuery;
-                });
-
-                filtered.sort((a, b) => {
-                    if (state.sortOrder === 'newest') return (String(b.date) + String(b.id)).localeCompare(String(a.date) + String(a.id));
-                    if (state.sortOrder === 'oldest') return (String(a.date) + String(a.id)).localeCompare(String(b.date) + String(b.id));
-                    if (state.sortOrder === 'highest') return b.amount - a.amount;
-                    if (state.sortOrder === 'lowest') return a.amount - b.amount;
-                    return 0;
-                });
-
+                const filtered = getTransactionsByPeriod().filter(tx => (state.filterUser === 'Semua' || tx.user === state.filterUser) && (state.filterType === 'all' || tx.type === state.filterType) && (!q || (tx.note && tx.note.toLowerCase().includes(q)) || (tx.user && tx.user.toLowerCase().includes(q)) || String(tx.amount).includes(q)));
+                filtered.sort((a, b) => state.sortOrder === 'newest' ? (String(b.date) + String(b.id)).localeCompare(String(a.date) + String(a.id)) : state.sortOrder === 'oldest' ? (String(a.date) + String(a.id)).localeCompare(String(b.date) + String(b.id)) : state.sortOrder === 'highest' ? b.amount - a.amount : a.amount - b.amount);
                 document.getElementById('txCountBadge').textContent = `(${filtered.length})`;
-                const container = document.getElementById('transactionList');
-                container.innerHTML = '';
-
-                if (!filtered.length) {
-                    container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center"><p class="text-sm font-semibold text-slate-500">Tidak ada transaksi ditemukan</p><p class="text-xs text-slate-400 mt-1">Ubah filter atau catat transaksi baru di atas.</p></div>`;
-                    return;
-                }
-
+                const c = document.getElementById('transactionList'); c.innerHTML = '';
+                if (!filtered.length) { c.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Belum ada transaksi</div>`; return; }
                 filtered.forEach(tx => {
-                    const isExpense = tx.type === 'expense';
-                    const userColor = USER_COLORS[tx.user] || '#64748b';
+                    const isExp = tx.type === 'expense';
                     const card = document.createElement('div');
-                    card.className = 'bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-start justify-between gap-3 page-break-inside-avoid';
-                    card.innerHTML = `
-                        <div class="flex items-start gap-3 min-w-0 flex-1">
-                            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base shrink-0 ${isExpense ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'}">${isExpense ? '−' : '+'}</div>
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md text-white" style="background-color: ${userColor}">${tx.user}</span>
-                                    <span class="text-[11px] text-slate-400">${formatDateID(tx.date)}</span>
-                                </div>
-                                <p class="text-xs sm:text-sm font-medium text-slate-700 mt-1 break-words">${tx.note ? escapeHtml(tx.note) : '<span class="text-slate-400 italic">Tanpa catatan</span>'}</p>
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 no-print action-row"></div>
-                            </div>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <p class="text-sm sm:text-base font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">${isExpense ? '- ' : '+ '}${formatRupiah(tx.amount)}</p>
-                        </div>`;
-
-                    const actionRow = card.querySelector('.action-row');
-                    if (tx.receipt) {
-                        const btnReceipt = document.createElement('button');
-                        btnReceipt.type = 'button';
-                        btnReceipt.className = 'text-[11px] font-bold text-blue-600 hover:underline flex items-center gap-1 cursor-pointer';
-                        btnReceipt.textContent = '📎 Struk';
-                        btnReceipt.addEventListener('click', () => viewReceipt(tx.id));
-                        actionRow.appendChild(btnReceipt);
-                    }
-                    const btnEdit = document.createElement('button');
-                    btnEdit.type = 'button';
-                    btnEdit.className = 'text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer';
-                    btnEdit.textContent = 'Edit';
-                    btnEdit.addEventListener('click', () => startEdit(tx.id));
-                    actionRow.appendChild(btnEdit);
-
-                    const btnDup = document.createElement('button');
-                    btnDup.type = 'button';
-                    btnDup.className = 'text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer';
-                    btnDup.textContent = 'Duplikat';
-                    btnDup.addEventListener('click', () => duplicateTx(tx.id));
-                    actionRow.appendChild(btnDup);
-
-                    const btnDel = document.createElement('button');
-                    btnDel.type = 'button';
-                    btnDel.className = 'text-[11px] font-semibold text-red-500 hover:text-red-700 cursor-pointer';
-                    btnDel.textContent = 'Hapus';
-                    btnDel.addEventListener('click', () => promptDelete(tx.id));
-                    actionRow.appendChild(btnDel);
-
-                    container.appendChild(card);
+                    card.className = 'bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-start justify-between gap-3';
+                    card.innerHTML = `<div class="flex items-start gap-3 min-w-0 flex-1"><div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base ${isExp ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'}">${isExp ? '−' : '+'}</div><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md text-white" style="background-color:${USER_COLORS[tx.user] || '#64748b'}">${tx.user}</span><span class="text-[11px] text-slate-400">${formatDateID(tx.date)}</span></div><p class="text-xs sm:text-sm font-medium text-slate-700 mt-1 break-words">${tx.note ? escapeHtml(tx.note) : '<span class="text-slate-400 italic">Tanpa catatan</span>'}</p><div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 no-print action-row"></div></div></div><div class="text-right shrink-0"><p class="text-sm sm:text-base font-extrabold ${isExp ? 'text-orange-600' : 'text-emerald-600'}">${isExp ? '- ' : '+ '}${formatRupiah(tx.amount)}</p></div>`;
+                    const row = card.querySelector('.action-row');
+                    if (tx.receipt) { const b = document.createElement('button'); b.type = 'button'; b.className = 'text-[11px] font-bold text-blue-600 cursor-pointer'; b.textContent = '📎 Struk'; b.addEventListener('click', () => viewReceipt(tx.id)); row.appendChild(b); }
+                    const bEdit = document.createElement('button'); bEdit.type = 'button'; bEdit.className = 'text-[11px] font-semibold text-slate-500 cursor-pointer'; bEdit.textContent = 'Edit'; bEdit.addEventListener('click', () => startEdit(tx.id)); row.appendChild(bEdit);
+                    const bDup = document.createElement('button'); bDup.type = 'button'; bDup.className = 'text-[11px] font-semibold text-slate-500 cursor-pointer'; bDup.textContent = 'Duplikat'; bDup.addEventListener('click', () => duplicateTx(tx.id)); row.appendChild(bDup);
+                    const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'text-[11px] font-semibold text-red-500 cursor-pointer'; bDel.textContent = 'Hapus'; bDel.addEventListener('click', () => promptDelete(tx.id)); row.appendChild(bDel);
+                    c.appendChild(card);
                 });
             }
 
-            function resetFormToCreateMode() {
-                state.editingId = null;
-                state.currentReceiptBase64 = null;
+            function resetForm() {
+                state.editingId = null; state.currentReceiptBase64 = null;
                 document.getElementById('formTitle').textContent = 'Catat Transaksi Baru';
                 document.getElementById('btnSubmitText').textContent = 'Simpan Transaksi';
                 document.getElementById('btnCancelEdit').classList.add('hidden');
-                document.getElementById('formSection').classList.remove('ring-2', 'ring-blue-400');
-                document.getElementById('amountInput').value = '';
-                document.getElementById('noteInput').value = '';
-                document.getElementById('dateInput').value = getTodayISO();
-                document.getElementById('receiptInput').value = '';
+                document.getElementById('amountInput').value = ''; document.getElementById('noteInput').value = '';
+                document.getElementById('dateInput').value = getTodayISO(); document.getElementById('receiptInput').value = '';
                 document.getElementById('receiptPreviewWrapper').classList.add('hidden');
                 document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
             }
 
             function startEdit(id) {
-                const tx = state.transactions.find(t => String(t.id) === String(id));
-                if (!tx) return;
-                state.editingId = tx.id;
-                state.currentType = tx.type;
-                state.selectedUser = tx.user;
-                state.currentReceiptBase64 = tx.receipt || null;
-                document.getElementById('formTitle').textContent = 'Edit Transaksi';
-                document.getElementById('btnSubmitText').textContent = 'Perbarui Transaksi';
+                const tx = state.transactions.find(t => String(t.id) === String(id)); if (!tx) return;
+                state.editingId = tx.id; state.currentType = tx.type; state.selectedUser = tx.user; state.currentReceiptBase64 = tx.receipt || null;
+                document.getElementById('formTitle').textContent = 'Edit Transaksi'; document.getElementById('btnSubmitText').textContent = 'Perbarui Transaksi';
                 document.getElementById('btnCancelEdit').classList.remove('hidden');
-                document.getElementById('formSection').classList.add('ring-2', 'ring-blue-400');
                 document.getElementById('amountInput').value = new Intl.NumberFormat('id-ID').format(tx.amount);
-                document.getElementById('dateInput').value = tx.date || getTodayISO();
-                document.getElementById('noteInput').value = tx.note || '';
-                if (tx.receipt) {
-                    document.getElementById('receiptPreviewImg').src = tx.receipt;
-                    document.getElementById('receiptPreviewWrapper').classList.remove('hidden');
-                    document.getElementById('receiptLabelText').textContent = 'Ganti Foto Struk';
-                } else {
-                    document.getElementById('receiptPreviewWrapper').classList.add('hidden');
-                    document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
-                }
+                document.getElementById('dateInput').value = tx.date || getTodayISO(); document.getElementById('noteInput').value = tx.note || '';
                 updateTypeToggleUI();
                 document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
 
             async function duplicateTx(id) {
-                const tx = state.transactions.find(t => String(t.id) === String(id));
-                if (!tx) return;
-                const payload = { type: tx.type, amount: tx.amount, user: tx.user, note: tx.note || '', date: getTodayISO(), txDate: getTodayISO(), receipt: null };
-                if (state.cloudEnabled && state.isAuthenticated && typeof window.firestoreAddTx === 'function') {
-                    await window.firestoreAddTx(payload);
-                } else {
-                    state.transactions.push({ id: String(Date.now()), ...payload });
-                    saveLocalData();
-                    renderAll();
-                }
-                showToast('Transaksi berhasil diduplikat!');
+                const tx = state.transactions.find(t => String(t.id) === String(id)); if (!tx) return;
+                if (!state.cloudReady || typeof window.firestoreAddTx !== 'function') { showToast('Belum terhubung ke Firestore! Cek status header.'); return; }
+                await window.firestoreAddTx({ type: tx.type, amount: tx.amount, user: tx.user, note: tx.note || '', date: getTodayISO(), txDate: getTodayISO(), receipt: null });
+                showToast('Transaksi diduplikat ke cloud!');
             }
 
             function promptDelete(id) {
                 document.getElementById('confirmTitle').textContent = 'Hapus Transaksi?';
-                document.getElementById('confirmMessage').textContent = 'Transaksi yang dihapus tidak dapat dikembalikan.';
+                document.getElementById('confirmMessage').textContent = 'Data akan dihapus dari Firestore untuk semua HP.';
                 pendingConfirmCallback = async () => {
-                    if (state.cloudEnabled && state.isAuthenticated && typeof window.firestoreDeleteTx === 'function') {
-                        await window.firestoreDeleteTx(String(id));
-                    } else {
-                        state.transactions = state.transactions.filter(t => String(t.id) !== String(id));
-                        saveLocalData();
-                        renderAll();
-                    }
-                    if (String(state.editingId) === String(id)) resetFormToCreateMode();
-                    showToast('Transaksi dihapus');
+                    if (!state.cloudReady || typeof window.firestoreDeleteTx !== 'function') { showToast('Belum terhubung ke Firestore!'); return; }
+                    await window.firestoreDeleteTx(String(id));
+                    if (String(state.editingId) === String(id)) resetForm();
+                    showToast('Transaksi dihapus dari cloud');
                 };
                 openModal('confirmModal');
             }
 
             function promptReset(mode) {
                 closeModal('dataModal');
-                if (mode === 'sample') {
-                    document.getElementById('confirmTitle').textContent = 'Muat Ulang Data Contoh?';
-                    document.getElementById('confirmMessage').textContent = 'Data lokal saat ini akan diganti dengan data contoh bawaan.';
-                    pendingConfirmCallback = () => {
-                        state.transactions = getDefaultSampleData();
-                        saveLocalData();
-                        resetFormToCreateMode();
-                        renderAll();
-                        showToast('Data contoh lokal dimuat ulang!');
-                    };
-                } else {
-                    document.getElementById('confirmTitle').textContent = 'Kosongkan Data Lokal?';
-                    document.getElementById('confirmMessage').textContent = 'Riwayat cache lokal akan dihapus (data di Firestore tidak ikut terhapus).';
-                    pendingConfirmCallback = () => {
-                        state.transactions = [];
-                        saveLocalData();
-                        resetFormToCreateMode();
-                        renderAll();
-                        showToast('Cache lokal dikosongkan');
-                    };
-                }
+                document.getElementById('confirmTitle').textContent = mode === 'sample' ? 'Muat Ulang Cache Lokal?' : 'Kosongkan Cache Lokal?';
+                document.getElementById('confirmMessage').textContent = 'Tindakan ini hanya mengubah cache di HP ini, tidak menghapus data Firestore.';
+                pendingConfirmCallback = () => { state.transactions = []; saveLocalCache(); renderAll(); showToast('Cache lokal diperbarui'); };
                 openModal('confirmModal');
             }
 
             function viewReceipt(id) {
-                const tx = state.transactions.find(t => String(t.id) === String(id));
-                if (!tx || !tx.receipt) return;
+                const tx = state.transactions.find(t => String(t.id) === String(id)); if (!tx?.receipt) return;
                 document.getElementById('receiptModalImg').src = tx.receipt;
-                const dl = document.getElementById('btnDownloadReceipt');
-                dl.href = tx.receipt;
-                dl.download = `struk-${tx.user.toLowerCase()}-${tx.date}.jpg`;
+                document.getElementById('btnDownloadReceipt').href = tx.receipt;
                 openModal('receiptModal');
             }
 
             function exportToCSV() {
-                const data = getTransactionsByPeriod();
-                if (!data.length) { showToast('Tidak ada data untuk diekspor'); return; }
-                const headers = ['Tanggal', 'Tipe', 'Pengguna', 'Nominal', 'Catatan'];
-                const rows = data.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-                    .map(tx => [tx.date, tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran', tx.user, tx.amount, `"${(tx.note || '').replace(/"/g, '""')}"`]);
-                const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = `catatuang-${state.filterPeriod}.csv`;
-                link.click();
+                const data = getTransactionsByPeriod(); if (!data.length) { showToast('Tidak ada data'); return; }
+                const csv = '\uFEFF' + [['Tanggal', 'Tipe', 'Pengguna', 'Nominal', 'Catatan'].join(','), ...data.map(tx => [tx.date, tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran', tx.user, tx.amount, `"${(tx.note || '').replace(/"/g, '""')}"`].join(','))].join('\n');
+                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `catatuang-${state.filterPeriod}.csv`; a.click();
                 closeModal('dataModal');
-                showToast('File CSV berhasil diunduh!');
             }
 
             function backupToJSON() {
-                const blob = new Blob([JSON.stringify({ transactions: state.transactions }, null, 2)], { type: 'application/json' });
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = `backup-catatuang-${getTodayISO()}.json`;
-                link.click();
+                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ transactions: state.transactions }, null, 2)], { type: 'application/json' })); a.download = `backup-catatuang-${getTodayISO()}.json`; a.click();
                 closeModal('dataModal');
-                showToast('Backup JSON berhasil diunduh!');
             }
 
-            function renderAll() {
-                renderPeriodOptions();
-                renderSummary();
-                renderUserSelectors();
-                renderTypeFilters();
-                renderUserFilters();
-                renderPieChart();
-                renderTopLists();
-                renderTransactionList();
-            }
+            function renderAll() { renderPeriodOptions(); renderSummary(); renderUserSelectors(); renderTypeFilters(); renderUserFilters(); renderPieChart(); renderTopLists(); renderTransactionList(); }
 
-            function syncAuthUI(email) {
-                const btnAuth = document.getElementById('btnAuthAction');
-                const statusBtn = document.getElementById('syncStatusBtn');
-                if (email) {
-                    state.isAuthenticated = true;
-                    btnAuth.textContent = 'Keluar';
-                    btnAuth.className = 'p-2 px-3 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition text-xs font-semibold cursor-pointer';
-                    statusBtn.textContent = `Sinkron Online (${email})`;
-                    closeModal('loginModal');
-                } else {
-                    state.isAuthenticated = false;
-                    state.cloudEnabled = false;
-                    btnAuth.textContent = 'Login';
-                    btnAuth.className = 'p-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition text-xs font-semibold cursor-pointer';
-                    statusBtn.textContent = 'Klik untuk login akun keluarga';
-                }
-            }
-
-            window.__catatuangSetRemoteTransactions = function (remoteRows) {
-                state.cloudEnabled = true;
-                state.transactions = remoteRows;
-                saveLocalData();
+            window.__catatuangSetRemoteTransactions = function (rows) {
+                state.cloudReady = true;
+                state.transactions = rows;
+                saveLocalCache();
                 renderAll();
             };
 
-            window.__catatuangSetSyncStatus = function (msg) {
-                const statusBtn = document.getElementById('syncStatusBtn');
-                if (statusBtn) statusBtn.textContent = msg;
-            };
-
-            window.__catatuangOnAuthState = function (user) {
-                if (user) {
-                    syncAuthUI(user.email);
-                } else {
-                    syncAuthUI(null);
-                    openModal('loginModal');
-                }
+            window.__catatuangSetSyncStatus = function (msg, isOk) {
+                const el = document.getElementById('syncStatusText');
+                if (!el) return;
+                el.textContent = msg;
+                el.className = `text-[11px] font-semibold leading-tight truncate ${isOk ? 'text-emerald-600' : 'text-red-600'}`;
             };
 
             document.addEventListener('DOMContentLoaded', () => {
-                loadLocalData();
+                loadLocalCache();
                 document.getElementById('dateInput').value = getTodayISO();
                 updateTypeToggleUI();
                 renderAll();
-
-                // Auth Modal & Tombol Header
-                document.getElementById('btnAuthAction').addEventListener('click', async () => {
-                    if (state.isAuthenticated && typeof window.firestoreLogout === 'function') {
-                        await window.firestoreLogout();
-                        showToast('Anda telah keluar');
-                    } else {
-                        openModal('loginModal');
-                    }
-                });
-                document.getElementById('syncStatusBtn').addEventListener('click', () => {
-                    if (!state.isAuthenticated) openModal('loginModal');
-                });
-                document.getElementById('btnCloseLoginModal').addEventListener('click', () => closeModal('loginModal'));
-                document.getElementById('loginModal').addEventListener('click', (e) => {
-                    if (e.target === e.currentTarget) closeModal('loginModal');
-                });
-
-                document.getElementById('loginForm').addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const email = document.getElementById('loginEmail').value.trim();
-                    const password = document.getElementById('loginPassword').value;
-                    if (!email || !password) return;
-                    const submitBtn = document.getElementById('btnSubmitLogin');
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Memproses...';
-                    try {
-                        if (typeof window.firestoreLogin === 'function') {
-                            await window.firestoreLogin(email, password);
-                            document.getElementById('loginPassword').value = '';
-                            showToast('Login berhasil!');
-                        } else {
-                            showToast('Modul Firebase belum siap');
-                        }
-                    } catch (err) {
-                        console.error(err);
-                        showToast('Email atau password salah');
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Masuk & Sinkronkan';
-                    }
-                });
 
                 document.getElementById('btnPrint').addEventListener('click', () => window.print());
                 document.getElementById('btnOpenDataModal').addEventListener('click', () => openModal('dataModal'));
                 document.getElementById('typeExpenseBtn').addEventListener('click', () => { state.currentType = 'expense'; updateTypeToggleUI(); });
                 document.getElementById('typeIncomeBtn').addEventListener('click', () => { state.currentType = 'income'; updateTypeToggleUI(); });
-
-                document.getElementById('amountInput').addEventListener('input', (e) => {
-                    const raw = parseNumberFromInput(e.target.value);
-                    e.target.value = raw > 0 ? new Intl.NumberFormat('id-ID').format(raw) : '';
-                });
+                document.getElementById('amountInput').addEventListener('input', (e) => { const r = parseNumberFromInput(e.target.value); e.target.value = r > 0 ? new Intl.NumberFormat('id-ID').format(r) : ''; });
 
                 document.getElementById('receiptInput').addEventListener('change', (e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
+                    const file = e.target.files[0]; if (!file) return;
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         const img = new Image();
                         img.onload = () => {
                             const canvas = document.createElement('canvas');
-                            const MAX_W = 600;
                             let w = img.width, h = img.height;
-                            if (w > MAX_W) { h = Math.round((h * MAX_W) / w); w = MAX_W; }
-                            canvas.width = w; canvas.height = h;
-                            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                            if (w > 600) { h = Math.round((h * 600) / w); w = 600; }
+                            canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                             state.currentReceiptBase64 = canvas.toDataURL('image/jpeg', 0.55);
                             document.getElementById('receiptPreviewImg').src = state.currentReceiptBase64;
                             document.getElementById('receiptPreviewWrapper').classList.remove('hidden');
-                            document.getElementById('receiptLabelText').textContent = 'Ganti Foto Struk';
                         };
                         img.src = ev.target.result;
                     };
                     reader.readAsDataURL(file);
                 });
-
-                document.getElementById('btnRemoveReceipt').addEventListener('click', () => {
-                    state.currentReceiptBase64 = null;
-                    document.getElementById('receiptInput').value = '';
-                    document.getElementById('receiptPreviewWrapper').classList.add('hidden');
-                    document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
-                });
+                document.getElementById('btnRemoveReceipt').addEventListener('click', () => { state.currentReceiptBase64 = null; document.getElementById('receiptInput').value = ''; document.getElementById('receiptPreviewWrapper').classList.add('hidden'); });
 
                 document.getElementById('transactionForm').addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const amount = parseNumberFromInput(document.getElementById('amountInput').value);
                     if (amount <= 0) { showToast('Masukkan nominal lebih dari 0'); return; }
+                    if (!state.cloudReady || typeof window.firestoreAddTx !== 'function') {
+                        showToast('Gagal: belum tersambung ke Firestore! Cek status di header.');
+                        return;
+                    }
                     const dateVal = document.getElementById('dateInput').value || getTodayISO();
                     const noteVal = document.getElementById('noteInput').value.trim();
-
-                    const safeReceipt = (state.currentReceiptBase64 && state.currentReceiptBase64.length < 350000)
-                        ? state.currentReceiptBase64 : null;
-                    if (state.currentReceiptBase64 && !safeReceipt) {
-                        showToast('Foto struk terlalu besar untuk Firestore, disimpan tanpa foto');
-                    }
-
-                    const payload = {
-                        type: state.currentType,
-                        amount,
-                        user: state.selectedUser,
-                        note: noteVal,
-                        date: dateVal,
-                        txDate: dateVal,
-                        receipt: safeReceipt
-                    };
-
+                    const safeReceipt = (state.currentReceiptBase64 && state.currentReceiptBase64.length < 350000) ? state.currentReceiptBase64 : null;
+                    const payload = { type: state.currentType, amount, user: state.selectedUser, note: noteVal, date: dateVal, txDate: dateVal, receipt: safeReceipt };
                     try {
                         if (state.editingId !== null) {
-                            if (state.cloudEnabled && state.isAuthenticated && typeof window.firestoreUpdateTx === 'function') {
-                                await window.firestoreUpdateTx(String(state.editingId), payload);
-                            } else {
-                                const idx = state.transactions.findIndex(t => String(t.id) === String(state.editingId));
-                                if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...payload };
-                                saveLocalData();
-                                renderAll();
-                            }
-                            showToast('Transaksi berhasil diperbarui!');
+                            await window.firestoreUpdateTx(String(state.editingId), payload);
+                            showToast('Diperbarui di cloud!');
                         } else {
-                            if (state.cloudEnabled && state.isAuthenticated && typeof window.firestoreAddTx === 'function') {
-                                await window.firestoreAddTx(payload);
-                            } else {
-                                state.transactions.push({ id: String(Date.now()), ...payload });
-                                saveLocalData();
-                                renderAll();
-                            }
-                            showToast('Transaksi berhasil disimpan!');
+                            await window.firestoreAddTx(payload);
+                            showToast('Tersimpan di cloud!');
                         }
-                        resetFormToCreateMode();
+                        resetForm();
                     } catch (err) {
                         console.error(err);
-                        showToast('Gagal menyimpan ke Firestore (cek login/rules)');
+                        showToast('Error Firestore: ' + (err.code || err.message));
                     }
                 });
 
-                document.getElementById('btnCancelEdit').addEventListener('click', resetFormToCreateMode);
+                document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
                 document.getElementById('chartTabExpense').addEventListener('click', () => { state.chartType = 'expense'; renderPieChart(); });
                 document.getElementById('chartTabIncome').addEventListener('click', () => { state.chartType = 'income'; renderPieChart(); });
                 document.getElementById('periodFilter').addEventListener('change', (e) => { state.filterPeriod = e.target.value; renderAll(); });
                 document.getElementById('sortOrder').addEventListener('change', (e) => { state.sortOrder = e.target.value; renderTransactionList(); });
-
-                const searchInput = document.getElementById('searchInput');
-                const btnClearSearch = document.getElementById('btnClearSearch');
-                searchInput.addEventListener('input', (e) => {
-                    state.searchQuery = e.target.value.trim();
-                    btnClearSearch.classList.toggle('hidden', !state.searchQuery);
-                    renderTransactionList();
-                });
-                btnClearSearch.addEventListener('click', () => {
-                    searchInput.value = ''; state.searchQuery = '';
-                    btnClearSearch.classList.add('hidden');
-                    renderTransactionList();
-                });
-
+                const si = document.getElementById('searchInput'), cs = document.getElementById('btnClearSearch');
+                si.addEventListener('input', (e) => { state.searchQuery = e.target.value.trim(); cs.classList.toggle('hidden', !state.searchQuery); renderTransactionList(); });
+                cs.addEventListener('click', () => { si.value = ''; state.searchQuery = ''; cs.classList.add('hidden'); renderTransactionList(); });
                 document.getElementById('btnCloseDataModal').addEventListener('click', () => closeModal('dataModal'));
                 document.getElementById('btnExportCSV').addEventListener('click', exportToCSV);
                 document.getElementById('btnBackupJSON').addEventListener('click', backupToJSON);
                 document.getElementById('btnResetSample').addEventListener('click', () => promptReset('sample'));
                 document.getElementById('btnResetEmpty').addEventListener('click', () => promptReset('empty'));
-                document.getElementById('dataModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('dataModal'); });
-
                 document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
-                    const file = e.target.files[0];
-                    if (!file) return;
+                    const file = e.target.files[0]; if (!file) return;
                     const reader = new FileReader();
-                    reader.onload = (ev) => {
+                    reader.onload = async (ev) => {
                         try {
                             const parsed = JSON.parse(ev.target.result);
-                            if (Array.isArray(parsed.transactions)) {
-                                state.transactions = parsed.transactions;
-                                saveLocalData();
-                                renderAll();
-                                closeModal('dataModal');
-                                showToast('Data lokal dipulihkan!');
-                            } else showToast('Format file JSON tidak valid');
-                        } catch { showToast('Gagal membaca file JSON'); }
+                            if (Array.isArray(parsed.transactions) && state.cloudReady && typeof window.firestoreAddTx === 'function') {
+                                for (const tx of parsed.transactions) {
+                                    await window.firestoreAddTx({ type: tx.type === 'income' ? 'income' : 'expense', amount: Number(tx.amount) || 0, user: tx.user || 'Farah', note: tx.note || '', date: tx.date || getTodayISO(), txDate: tx.date || getTodayISO(), receipt: null });
+                                }
+                                showToast('Restore ke Firestore selesai!');
+                            }
+                        } catch { showToast('JSON tidak valid'); }
                     };
-                    reader.readAsText(file);
-                    e.target.value = '';
+                    reader.readAsText(file); e.target.value = '';
                 });
-
                 document.getElementById('btnCancelConfirm').addEventListener('click', () => { pendingConfirmCallback = null; closeModal('confirmModal'); });
-                document.getElementById('btnConfirmAction').addEventListener('click', async () => {
-                    if (typeof pendingConfirmCallback === 'function') await pendingConfirmCallback();
-                    pendingConfirmCallback = null;
-                    closeModal('confirmModal');
-                });
-                document.getElementById('confirmModal').addEventListener('click', (e) => {
-                    if (e.target === e.currentTarget) { pendingConfirmCallback = null; closeModal('confirmModal'); }
-                });
-
+                document.getElementById('btnConfirmAction').addEventListener('click', async () => { if (pendingConfirmCallback) await pendingConfirmCallback(); pendingConfirmCallback = null; closeModal('confirmModal'); });
                 document.getElementById('btnCloseReceiptX').addEventListener('click', () => closeModal('receiptModal'));
                 document.getElementById('btnCloseReceiptBtn').addEventListener('click', () => closeModal('receiptModal'));
-                document.getElementById('receiptModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('receiptModal'); });
             });
         })();
     </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-        import {
-            getFirestore, collection, addDoc, updateDoc, deleteDoc,
-            doc, query, orderBy, onSnapshot, serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-        import {
-            getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
-        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCq8prMKo4CxvdEGpjd8eh0bQNWrpNMCss",
@@ -1191,18 +694,21 @@
 
         let unsubscribeTx = null;
 
-        onAuthStateChanged(auth, (user) => {
-            if (unsubscribeTx) {
-                unsubscribeTx();
-                unsubscribeTx = null;
+        onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeTx) { unsubscribeTx(); unsubscribeTx = null; }
+            if (!user) {
+                window.__catatuangSetSyncStatus?.("Login anonim...", false);
+                try {
+                    await signInAnonymously(auth);
+                } catch (err) {
+                    console.error(err);
+                    window.__catatuangSetSyncStatus?.("Auth gagal: " + (err.code || "cek Anonymous"), false);
+                }
+                return;
             }
 
-            window.__catatuangOnAuthState?.(user);
-
-            if (!user) return;
-
-            const q = query(txCol, orderBy("createdAt", "desc"));
-            unsubscribeTx = onSnapshot(q, (snap) => {
+            window.__catatuangSetSyncStatus?.("Sinkron Online (Anonim)", true);
+            unsubscribeTx = onSnapshot(txCol, (snap) => {
                 const rows = snap.docs.map((d) => {
                     const data = d.data();
                     return {
@@ -1212,18 +718,17 @@
                         user: data.user || "Farah",
                         note: data.note || "",
                         date: data.date || data.txDate || "",
-                        receipt: data.receipt || null
+                        receipt: data.receipt || null,
+                        _createdMs: data.createdAt?.toMillis ? data.createdAt.toMillis() : 0
                     };
-                });
+                }).sort((a, b) => b._createdMs - a._createdMs);
                 window.__catatuangSetRemoteTransactions?.(rows);
             }, (err) => {
-                console.error("Firestore error:", err);
-                window.__catatuangSetSyncStatus?.("Error Firestore (Cek Rules)");
+                console.error(err);
+                window.__catatuangSetSyncStatus?.("Firestore error: " + (err.code || "cek Rules"), false);
             });
         });
 
-        window.firestoreLogin = (email, password) => signInWithEmailAndPassword(auth, email, password);
-        window.firestoreLogout = () => signOut(auth);
         window.firestoreAddTx = (payload) => addDoc(txCol, { ...payload, createdAt: serverTimestamp() });
         window.firestoreUpdateTx = (id, payload) => updateDoc(doc(db, "transactions", id), payload);
         window.firestoreDeleteTx = (id) => deleteDoc(doc(db, "transactions", id));
