@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CatatUang - Keuangan Keluarga</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN untuk Diagram Lingkaran -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <!-- Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,37 +15,18 @@
             background-color: #f8fafc;
             overflow-x: hidden;
         }
-        /* Sembunyikan scrollbar namun tetap bisa di-scroll horizontal */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* Tampilan khusus cetak / PDF */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @media print {
-            body {
-                background-color: #ffffff !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-full {
-                width: 100% !important;
-                max-width: 100% !important;
-                box-shadow: none !important;
-                border: 1px solid #e2e8f0 !important;
-            }
-            .page-break-inside-avoid {
-                break-inside: avoid;
-            }
+            body { background-color: #ffffff !important; }
+            .no-print { display: none !important; }
+            .print-full { width: 100% !important; max-width: 100% !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+            .page-break-inside-avoid { break-inside: avoid; }
         }
     </style>
 </head>
 <body class="text-slate-800 antialiased pb-16 min-h-screen w-full overflow-x-hidden">
 
-    <!-- Header Navigasi -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-sm w-full">
         <div class="max-w-4xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -60,11 +38,10 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight truncate">CatatUang</h1>
-                    <p class="text-[11px] text-slate-500 leading-tight truncate">Keuangan Keluarga</p>
+                    <p id="syncStatusText" class="text-[11px] text-slate-500 leading-tight truncate">Menghubungkan Firestore...</p>
                 </div>
             </div>
 
-            <!-- Aksi Header -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button type="button" id="btnPrint" title="Cetak / Simpan PDF"
                     class="p-2 sm:px-3 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
@@ -84,10 +61,8 @@
         </div>
     </header>
 
-    <!-- Konten Utama -->
     <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 sm:pt-5 space-y-4 sm:space-y-5 w-full relative z-10">
 
-        <!-- Filter Periode Bulan -->
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm print-full">
             <div class="flex items-center gap-2 min-w-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -100,7 +75,6 @@
             </select>
         </div>
 
-        <!-- Ringkasan Sisa Saldo (Tanpa Atur Gaji, Tanpa Progress Bar, Tanpa Selisih Arus Kas) -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 print-full page-break-inside-avoid">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
@@ -110,7 +84,6 @@
                 </div>
             </div>
 
-            <!-- Dua Kartu Simetris: Total Pemasukan & Total Pengeluaran -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 min-w-0">
                     <p class="text-[11px] font-semibold text-emerald-700">Total Pemasukan (+)</p>
@@ -123,7 +96,6 @@
             </div>
         </section>
 
-        <!-- Form Tambah / Edit Transaksi -->
         <section id="formSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 transition-all no-print">
             <div class="flex items-center justify-between gap-2">
                 <h2 id="formTitle" class="text-sm sm:text-base font-bold text-slate-900">Catat Transaksi Baru</h2>
@@ -133,7 +105,6 @@
             </div>
 
             <form id="transactionForm" class="space-y-4">
-                <!-- Toggle Tipe (+ Pemasukan / - Pengeluaran) -->
                 <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
                     <button type="button" id="typeExpenseBtn"
                         class="flex items-center justify-center gap-2 py-3 rounded-lg text-xs sm:text-sm font-bold transition-all duration-150 bg-orange-500 text-white shadow-sm cursor-pointer">
@@ -145,7 +116,6 @@
                     </button>
                 </div>
 
-                <!-- Baris Tanggal & Nominal (Tanpa tombol nominal cepat) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="min-w-0">
                         <label for="dateInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Tanggal</label>
@@ -162,25 +132,20 @@
                     </div>
                 </div>
 
-                <!-- Pilihan Pengguna (Scrollable Horizontal) -->
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                         <label class="text-xs font-semibold text-slate-600">Pengguna</label>
                         <span id="incomeUserHint" class="hidden text-[11px] text-emerald-600 font-medium">Diagram pemasukan hanya menampilkan Farah &amp; Purnomo</span>
                     </div>
-                    <div id="userSelectorContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x">
-                        <!-- Dirender melalui JS -->
-                    </div>
+                    <div id="userSelectorContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x"></div>
                 </div>
 
-                <!-- Input Catatan / Note -->
                 <div class="min-w-0">
                     <label for="noteInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Catatan / Note <span class="font-normal text-slate-400">(opsional)</span></label>
                     <input type="text" id="noteInput" placeholder="Contoh: Belanja sayur, bayar listrik, bonus..."
                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
                 </div>
 
-                <!-- Unggah Foto Struk (Opsional) -->
                 <div class="min-w-0">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Foto Struk <span class="font-normal text-slate-400">(opsional, dikompresi otomatis)</span></label>
                     <div class="flex items-center gap-3">
@@ -198,7 +163,6 @@
                     </div>
                 </div>
 
-                <!-- Tombol Simpan -->
                 <button type="submit" id="btnSubmitTransaction"
                     class="w-full py-3 rounded-xl font-bold text-sm text-white bg-orange-500 hover:bg-orange-600 active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
                     <span id="btnSubmitText">Simpan Transaksi</span>
@@ -206,7 +170,6 @@
             </form>
         </section>
 
-        <!-- Analitik Visual: Diagram Lingkaran Persentase per Pengguna -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col print-full page-break-inside-avoid">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">Persentase per Pengguna</h2>
@@ -229,23 +192,17 @@
                         Belum ada data pada periode ini
                     </div>
                 </div>
-                <!-- Legenda Kustom dengan Badge #1 -->
-                <div id="pieLegendContainer" class="flex flex-col gap-2">
-                    <!-- Dirender melalui JS -->
-                </div>
+                <div id="pieLegendContainer" class="flex flex-col gap-2"></div>
             </div>
         </section>
 
-        <!-- Top 3 Pengeluaran & Top 3 Pemasukan Terbanyak -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-4 print-full page-break-inside-avoid">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 min-w-0">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-orange-600">Top 3 Pengeluaran Terbanyak</h3>
                     <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-50 text-orange-600">Terbesar</span>
                 </div>
-                <div id="topExpenseList" class="space-y-2">
-                    <!-- Dirender melalui JS -->
-                </div>
+                <div id="topExpenseList" class="space-y-2"></div>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 min-w-0">
@@ -253,19 +210,15 @@
                     <h3 class="text-sm font-bold text-emerald-600">Top 3 Pemasukan Terbanyak</h3>
                     <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">Terbesar</span>
                 </div>
-                <div id="topIncomeList" class="space-y-2">
-                    <!-- Dirender melalui JS -->
-                </div>
+                <div id="topIncomeList" class="space-y-2"></div>
             </div>
         </section>
 
-        <!-- Filter, Pencarian, & Riwayat Transaksi -->
         <section class="space-y-3 print-full">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">
                     Riwayat Transaksi <span id="txCountBadge" class="text-xs font-semibold text-slate-500">(0)</span>
                 </h2>
-                <!-- Pengurutan -->
                 <select id="sortOrder" class="no-print text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
                     <option value="newest">Terbaru</option>
                     <option value="oldest">Terlama</option>
@@ -274,7 +227,6 @@
                 </select>
             </div>
 
-            <!-- Kolom Pencarian -->
             <div class="relative no-print">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -284,21 +236,17 @@
                 <button type="button" id="btnClearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-lg leading-none cursor-pointer">&times;</button>
             </div>
 
-            <!-- Filter Tipe & Pengguna -->
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 no-print">
                 <div id="typeFilterContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
                 <div id="userFilterContainer" class="flex gap-1.5 overflow-x-auto no-scrollbar sm:ml-auto pb-0.5"></div>
             </div>
 
-            <!-- List Transaksi -->
-            <div id="transactionList" class="space-y-2.5">
-                <!-- Dirender melalui JS -->
-            </div>
+            <div id="transactionList" class="space-y-2.5"></div>
         </section>
 
     </main>
 
-    <!-- Modal Kelola Data (Export / Backup / Restore / Reset) -->
+    <!-- Modals -->
     <div id="dataModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
             <div class="flex items-center justify-between">
@@ -307,32 +255,26 @@
             </div>
             <div class="space-y-2">
                 <button type="button" id="btnExportCSV" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-between transition border border-emerald-200 cursor-pointer">
-                    <span>Export Laporan ke CSV (Excel)</span>
-                    <span>&darr;</span>
+                    <span>Export Laporan ke CSV (Excel)</span><span>&darr;</span>
                 </button>
                 <button type="button" id="btnBackupJSON" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-between transition border border-blue-200 cursor-pointer">
-                    <span>Backup Data Lengkap (JSON)</span>
-                    <span>&darr;</span>
+                    <span>Backup Data Lengkap (JSON)</span><span>&darr;</span>
                 </button>
                 <label class="w-full cursor-pointer py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-between transition border border-slate-200">
-                    <span>Restore Data dari JSON</span>
-                    <span>&uarr;</span>
+                    <span>Restore Data dari JSON</span><span>&uarr;</span>
                     <input type="file" id="restoreJsonInput" accept=".json,application/json" class="hidden">
                 </label>
                 <hr class="my-2 border-slate-200">
                 <button type="button" id="btnResetSample" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-between transition border border-amber-200 cursor-pointer">
-                    <span>Muat Ulang Data Contoh</span>
-                    <span>&#8635;</span>
+                    <span>Muat Ulang Data Contoh</span><span>&#8635;</span>
                 </button>
                 <button type="button" id="btnResetEmpty" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center justify-between transition border border-red-200 cursor-pointer">
-                    <span>Kosongkan Semua Data</span>
-                    <span>&#128465;</span>
+                    <span>Kosongkan Semua Data</span><span>&#128465;</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Kustom (Pengganti alert/confirm) -->
     <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-4 text-center">
             <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Konfirmasi</h3>
@@ -344,7 +286,6 @@
         </div>
     </div>
 
-    <!-- Modal Zoom Foto Struk -->
     <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
@@ -361,7 +302,6 @@
         </div>
     </div>
 
-    <!-- Notifikasi Toast -->
     <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg no-print pointer-events-none">
         Berhasil
     </div>
@@ -370,22 +310,9 @@
         (function () {
             const STORAGE_KEY = 'catatuang_keluarga_v3';
             const USERS = ['Farah', 'Purnomo', 'Zayd', 'Maryam'];
-
-            // Warna tetap & kontras per pengguna (bukan gradasi)
-            const USER_COLORS = {
-                'Farah': '#ec4899',   // Pink
-                'Purnomo': '#3b82f6', // Biru
-                'Zayd': '#10b981',    // Hijau Emerald
-                'Maryam': '#f59e0b'   // Kuning Amber
-            };
-
-            // Hanya Farah dan Purnomo yang ditampilkan pada diagram & legenda Persentase Pemasukan
+            const USER_COLORS = { 'Farah': '#ec4899', 'Purnomo': '#3b82f6', 'Zayd': '#10b981', 'Maryam': '#f59e0b' };
             const INCOME_CHART_USERS = ['Farah', 'Purnomo'];
-
-            const MONTH_NAMES_ID = [
-                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-            ];
+            const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
             const state = {
                 transactions: [],
@@ -398,26 +325,25 @@
                 filterType: 'all',
                 filterUser: 'Semua',
                 searchQuery: '',
-                sortOrder: 'newest'
+                sortOrder: 'newest',
+                cloudEnabled: false
             };
 
             let pieChartInstance = null;
             let pendingConfirmCallback = null;
 
-            // Data contoh awal realistis
             function getDefaultSampleData() {
                 return [
-                    { id: 1764550800001, type: 'income', amount: 3500000, user: 'Purnomo', note: 'Fee proyek desain web', date: '2026-12-03', receipt: null },
-                    { id: 1764637200002, type: 'expense', amount: 1250000, user: 'Farah', note: 'Belanja bulanan supermarket', date: '2026-12-05', receipt: null },
-                    { id: 1764723600003, type: 'expense', amount: 650000, user: 'Purnomo', note: 'Bayar listrik & internet rumah', date: '2026-12-08', receipt: null },
-                    { id: 1764896400004, type: 'income', amount: 1750000, user: 'Farah', note: 'Untung jualan kue akhir pekan', date: '2026-12-12', receipt: null },
-                    { id: 1765069200005, type: 'expense', amount: 420000, user: 'Zayd', note: 'Buku pelajaran & alat tulis', date: '2026-12-15', receipt: null },
-                    { id: 1765242000006, type: 'expense', amount: 185000, user: 'Maryam', note: 'Jajan & es krim keluarga', date: '2026-12-19', receipt: null },
-                    { id: 1765414800007, type: 'expense', amount: 310000, user: 'Purnomo', note: 'Isi BBM & servis ringan motor', date: '2026-12-22', receipt: null }
+                    { id: '1764550800001', type: 'income', amount: 3500000, user: 'Purnomo', note: 'Fee proyek desain web', date: '2026-12-03', receipt: null },
+                    { id: '1764637200002', type: 'expense', amount: 1250000, user: 'Farah', note: 'Belanja bulanan supermarket', date: '2026-12-05', receipt: null },
+                    { id: '1764723600003', type: 'expense', amount: 650000, user: 'Purnomo', note: 'Bayar listrik & internet rumah', date: '2026-12-08', receipt: null },
+                    { id: '1764896400004', type: 'income', amount: 1750000, user: 'Farah', note: 'Untung jualan kue akhir pekan', date: '2026-12-12', receipt: null },
+                    { id: '1765069200005', type: 'expense', amount: 420000, user: 'Zayd', note: 'Buku pelajaran & alat tulis', date: '2026-12-15', receipt: null },
+                    { id: '1765242000006', type: 'expense', amount: 185000, user: 'Maryam', note: 'Jajan & es krim keluarga', date: '2026-12-19', receipt: null },
+                    { id: '1765414800007', type: 'expense', amount: 310000, user: 'Purnomo', note: 'Isi BBM & servis ringan motor', date: '2026-12-22', receipt: null }
                 ];
             }
 
-            // Helper Format & Tanggal
             function formatRupiah(num) {
                 const sign = num < 0 ? '-' : '';
                 return sign + 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.abs(Math.round(num)));
@@ -455,26 +381,15 @@
                 window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
             }
 
-            function openModal(id) {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove('hidden');
-            }
+            function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+            function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
 
-            function closeModal(id) {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            }
-
-            // Filter transaksi berdasarkan periode bulan yang dipilih
             function getTransactionsByPeriod() {
-                if (state.filterPeriod === 'all') {
-                    return state.transactions;
-                }
+                if (state.filterPeriod === 'all') return state.transactions;
                 return state.transactions.filter(tx => tx.date && tx.date.startsWith(state.filterPeriod));
             }
 
-            // Penyimpanan Lokal
-            function loadData() {
+            function loadLocalData() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
@@ -485,44 +400,36 @@
                         }
                     }
                     state.transactions = getDefaultSampleData();
-                    saveData();
-                } catch (err) {
-                    console.error('Gagal memuat data:', err);
+                    saveLocalData();
+                } catch {
                     state.transactions = getDefaultSampleData();
                 }
             }
 
-            function saveData() {
+            function saveLocalData() {
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                        transactions: state.transactions
-                    }));
-                } catch (err) {
-                    showToast('Penyimpanan penuh! Coba hapus foto struk lama.');
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ transactions: state.transactions }));
+                } catch {
+                    showToast('Penyimpanan lokal penuh!');
                 }
             }
 
-            // Render Dropdown Periode Bulan
             function renderPeriodOptions() {
                 const select = document.getElementById('periodFilter');
                 const monthsSet = new Set();
                 state.transactions.forEach(tx => {
-                    if (tx.date && tx.date.length >= 7) {
-                        monthsSet.add(tx.date.slice(0, 7));
-                    }
+                    if (tx.date && tx.date.length >= 7) monthsSet.add(tx.date.slice(0, 7));
                 });
                 const months = Array.from(monthsSet).sort().reverse();
                 const currentVal = state.filterPeriod;
                 select.innerHTML = `<option value="all">Semua Bulan</option>` + months.map(m => {
                     const [y, mm] = m.split('-');
-                    const label = `${MONTH_NAMES_ID[parseInt(mm, 10) - 1] || mm} ${y}`;
-                    return `<option value="${m}">${label}</option>`;
+                    return `<option value="${m}">${MONTH_NAMES_ID[parseInt(mm, 10) - 1] || mm} ${y}</option>`;
                 }).join('');
                 select.value = months.includes(currentVal) ? currentVal : 'all';
                 state.filterPeriod = select.value;
             }
 
-            // Render Ringkasan Sisa Saldo (Total Pemasukan - Total Pengeluaran)
             function renderSummary() {
                 const periodTx = getTransactionsByPeriod();
                 const totalIncome = periodTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
@@ -547,7 +454,6 @@
                 document.getElementById('totalExpenseDisplay').textContent = '- ' + formatRupiah(totalExpense);
             }
 
-            // Render Pilihan Pengguna di Form (Scrollable)
             function renderUserSelectors() {
                 const container = document.getElementById('userSelectorContainer');
                 container.innerHTML = '';
@@ -569,7 +475,6 @@
                 });
             }
 
-            // Update Tampilan Toggle + Pemasukan / - Pengeluaran
             function updateTypeToggleUI() {
                 const incomeBtn = document.getElementById('typeIncomeBtn');
                 const expenseBtn = document.getElementById('typeExpenseBtn');
@@ -600,7 +505,6 @@
                 renderUserSelectors();
             }
 
-            // Render Diagram Lingkaran (Doughnut Chart) & Legenda
             function renderPieChart() {
                 const isExpense = state.chartType === 'expense';
                 const tabExp = document.getElementById('chartTabExpense');
@@ -627,10 +531,7 @@
                 const legendContainer = document.getElementById('pieLegendContainer');
                 const canvas = document.getElementById('userPieChart');
 
-                if (pieChartInstance) {
-                    pieChartInstance.destroy();
-                    pieChartInstance = null;
-                }
+                if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
 
                 if (grandTotal === 0) {
                     canvas.classList.add('hidden');
@@ -643,8 +544,7 @@
                 emptyState.classList.add('hidden');
 
                 if (typeof Chart !== 'undefined') {
-                    const ctx = canvas.getContext('2d');
-                    pieChartInstance = new Chart(ctx, {
+                    pieChartInstance = new Chart(canvas.getContext('2d'), {
                         type: 'doughnut',
                         data: {
                             labels: totalsByUser.map(i => i.user),
@@ -664,10 +564,9 @@
                                 legend: { display: false },
                                 tooltip: {
                                     callbacks: {
-                                        label: (context) => {
-                                            const val = context.raw || 0;
-                                            const pct = ((val / grandTotal) * 100).toFixed(1);
-                                            return ` ${context.label}: ${formatRupiah(val)} (${pct}%)`;
+                                        label: (ctx) => {
+                                            const val = ctx.raw || 0;
+                                            return ` ${ctx.label}: ${formatRupiah(val)} (${((val / grandTotal) * 100).toFixed(1)}%)`;
                                         }
                                     }
                                 }
@@ -676,7 +575,6 @@
                     });
                 }
 
-                // Legenda Kustom dengan Badge #1
                 const sorted = [...totalsByUser].sort((a, b) => b.total - a.total);
                 legendContainer.innerHTML = sorted.map((item, idx) => {
                     const pct = ((item.total / grandTotal) * 100).toFixed(1);
@@ -692,12 +590,10 @@
                                 <span class="font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">${pct}%</span>
                                 <span class="text-slate-500 text-[11px] ml-1">${formatRupiah(item.total)}</span>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 }).join('');
             }
 
-            // Render Top 3 Pengeluaran & Pemasukan
             function renderTopLists() {
                 const periodTx = getTransactionsByPeriod();
                 const topExp = periodTx.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount).slice(0, 3);
@@ -705,7 +601,7 @@
 
                 const renderList = (list, elId, isExpense) => {
                     const container = document.getElementById(elId);
-                    if (list.length === 0) {
+                    if (!list.length) {
                         container.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Belum ada transaksi.</p>`;
                         return;
                     }
@@ -724,45 +620,30 @@
                             <span class="text-xs font-extrabold shrink-0 ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">
                                 ${isExpense ? '- ' : '+ '}${formatRupiah(tx.amount)}
                             </span>
-                        </div>
-                    `).join('');
+                        </div>`).join('');
                 };
 
                 renderList(topExp, 'topExpenseList', true);
                 renderList(topInc, 'topIncomeList', false);
             }
 
-            // Render Filter Tipe
             function renderTypeFilters() {
                 const container = document.getElementById('typeFilterContainer');
-                const types = [
-                    { id: 'all', label: 'Semua' },
-                    { id: 'expense', label: '- Pengeluaran' },
-                    { id: 'income', label: '+ Pemasukan' }
-                ];
+                const types = [{ id: 'all', label: 'Semua' }, { id: 'expense', label: '- Pengeluaran' }, { id: 'income', label: '+ Pemasukan' }];
                 container.innerHTML = '';
                 types.forEach(t => {
                     const active = state.filterType === t.id;
                     let cls = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-                    if (active) {
-                        cls = t.id === 'expense'
-                            ? 'bg-orange-500 border-orange-500 text-white'
-                            : (t.id === 'income' ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-900 border-slate-900 text-white');
-                    }
+                    if (active) cls = t.id === 'expense' ? 'bg-orange-500 border-orange-500 text-white' : (t.id === 'income' ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-900 border-slate-900 text-white');
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${cls}`;
                     btn.textContent = t.label;
-                    btn.addEventListener('click', () => {
-                        state.filterType = t.id;
-                        renderTypeFilters();
-                        renderTransactionList();
-                    });
+                    btn.addEventListener('click', () => { state.filterType = t.id; renderTypeFilters(); renderTransactionList(); });
                     container.appendChild(btn);
                 });
             }
 
-            // Render Filter Pengguna
             function renderUserFilters() {
                 const container = document.getElementById('userFilterContainer');
                 const items = ['Semua', ...USERS];
@@ -772,37 +653,22 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     let cls = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50';
-                    if (active && u === 'Semua') {
-                        cls = 'bg-slate-900 border-slate-900 text-white';
-                    } else if (active) {
-                        cls = '';
-                        btn.style.backgroundColor = USER_COLORS[u];
-                        btn.style.borderColor = USER_COLORS[u];
-                        btn.style.color = '#ffffff';
-                    }
+                    if (active && u === 'Semua') cls = 'bg-slate-900 border-slate-900 text-white';
+                    else if (active) { btn.style.backgroundColor = USER_COLORS[u]; btn.style.borderColor = USER_COLORS[u]; btn.style.color = '#ffffff'; cls = ''; }
                     btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${cls}`;
                     btn.textContent = u;
-                    btn.addEventListener('click', () => {
-                        state.filterUser = u;
-                        renderUserFilters();
-                        renderTransactionList();
-                    });
+                    btn.addEventListener('click', () => { state.filterUser = u; renderUserFilters(); renderTransactionList(); });
                     container.appendChild(btn);
                 });
             }
 
-            // Render Riwayat Transaksi
             function renderTransactionList() {
                 const periodTx = getTransactionsByPeriod();
                 const q = state.searchQuery.toLowerCase();
-
                 const filtered = periodTx.filter(tx => {
                     const matchUser = state.filterUser === 'Semua' || tx.user === state.filterUser;
                     const matchType = state.filterType === 'all' || tx.type === state.filterType;
-                    const matchQuery = !q ||
-                        (tx.note && tx.note.toLowerCase().includes(q)) ||
-                        (tx.user && tx.user.toLowerCase().includes(q)) ||
-                        String(tx.amount).includes(q);
+                    const matchQuery = !q || (tx.note && tx.note.toLowerCase().includes(q)) || (tx.user && tx.user.toLowerCase().includes(q)) || String(tx.amount).includes(q);
                     return matchUser && matchType && matchQuery;
                 });
 
@@ -818,12 +684,8 @@
                 const container = document.getElementById('transactionList');
                 container.innerHTML = '';
 
-                if (filtered.length === 0) {
-                    container.innerHTML = `
-                        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
-                            <p class="text-sm font-semibold text-slate-500">Tidak ada transaksi ditemukan</p>
-                            <p class="text-xs text-slate-400 mt-1">Ubah filter atau catat transaksi baru di atas.</p>
-                        </div>`;
+                if (!filtered.length) {
+                    container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center"><p class="text-sm font-semibold text-slate-500">Tidak ada transaksi ditemukan</p><p class="text-xs text-slate-400 mt-1">Ubah filter atau catat transaksi baru di atas.</p></div>`;
                     return;
                 }
 
@@ -832,29 +694,21 @@
                     const userColor = USER_COLORS[tx.user] || '#64748b';
                     const card = document.createElement('div');
                     card.className = 'bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-start justify-between gap-3 page-break-inside-avoid';
-
                     card.innerHTML = `
                         <div class="flex items-start gap-3 min-w-0 flex-1">
-                            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base shrink-0 ${isExpense ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'}">
-                                ${isExpense ? '−' : '+'}
-                            </div>
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-base shrink-0 ${isExpense ? 'bg-orange-50 text-orange-500' : 'bg-emerald-50 text-emerald-600'}">${isExpense ? '−' : '+'}</div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-md text-white" style="background-color: ${userColor}">${tx.user}</span>
                                     <span class="text-[11px] text-slate-400">${formatDateID(tx.date)}</span>
                                 </div>
-                                <p class="text-xs sm:text-sm font-medium text-slate-700 mt-1 break-words">
-                                    ${tx.note ? escapeHtml(tx.note) : '<span class="text-slate-400 italic">Tanpa catatan</span>'}
-                                </p>
+                                <p class="text-xs sm:text-sm font-medium text-slate-700 mt-1 break-words">${tx.note ? escapeHtml(tx.note) : '<span class="text-slate-400 italic">Tanpa catatan</span>'}</p>
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 no-print action-row"></div>
                             </div>
                         </div>
                         <div class="text-right shrink-0">
-                            <p class="text-sm sm:text-base font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">
-                                ${isExpense ? '- ' : '+ '}${formatRupiah(tx.amount)}
-                            </p>
-                        </div>
-                    `;
+                            <p class="text-sm sm:text-base font-extrabold ${isExpense ? 'text-orange-600' : 'text-emerald-600'}">${isExpense ? '- ' : '+ '}${formatRupiah(tx.amount)}</p>
+                        </div>`;
 
                     const actionRow = card.querySelector('.action-row');
                     if (tx.receipt) {
@@ -865,7 +719,6 @@
                         btnReceipt.addEventListener('click', () => viewReceipt(tx.id));
                         actionRow.appendChild(btnReceipt);
                     }
-
                     const btnEdit = document.createElement('button');
                     btnEdit.type = 'button';
                     btnEdit.className = 'text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer';
@@ -891,7 +744,6 @@
                 });
             }
 
-            // Reset Form ke Mode Tambah Baru
             function resetFormToCreateMode() {
                 state.editingId = null;
                 state.currentReceiptBase64 = null;
@@ -899,7 +751,6 @@
                 document.getElementById('btnSubmitText').textContent = 'Simpan Transaksi';
                 document.getElementById('btnCancelEdit').classList.add('hidden');
                 document.getElementById('formSection').classList.remove('ring-2', 'ring-blue-400');
-
                 document.getElementById('amountInput').value = '';
                 document.getElementById('noteInput').value = '';
                 document.getElementById('dateInput').value = getTodayISO();
@@ -908,24 +759,20 @@
                 document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
             }
 
-            // Mode Edit Transaksi
             function startEdit(id) {
-                const tx = state.transactions.find(t => t.id === id);
+                const tx = state.transactions.find(t => String(t.id) === String(id));
                 if (!tx) return;
-                state.editingId = id;
+                state.editingId = tx.id;
                 state.currentType = tx.type;
                 state.selectedUser = tx.user;
                 state.currentReceiptBase64 = tx.receipt || null;
-
                 document.getElementById('formTitle').textContent = 'Edit Transaksi';
                 document.getElementById('btnSubmitText').textContent = 'Perbarui Transaksi';
                 document.getElementById('btnCancelEdit').classList.remove('hidden');
                 document.getElementById('formSection').classList.add('ring-2', 'ring-blue-400');
-
                 document.getElementById('amountInput').value = new Intl.NumberFormat('id-ID').format(tx.amount);
                 document.getElementById('dateInput').value = tx.date || getTodayISO();
                 document.getElementById('noteInput').value = tx.note || '';
-
                 if (tx.receipt) {
                     document.getElementById('receiptPreviewImg').src = tx.receipt;
                     document.getElementById('receiptPreviewWrapper').classList.remove('hidden');
@@ -934,29 +781,36 @@
                     document.getElementById('receiptPreviewWrapper').classList.add('hidden');
                     document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
                 }
-
                 updateTypeToggleUI();
                 document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
 
-            function duplicateTx(id) {
-                const tx = state.transactions.find(t => t.id === id);
+            async function duplicateTx(id) {
+                const tx = state.transactions.find(t => String(t.id) === String(id));
                 if (!tx) return;
-                const copy = { ...tx, id: Date.now(), date: getTodayISO() };
-                state.transactions.push(copy);
-                saveData();
-                renderAll();
+                const payload = { type: tx.type, amount: tx.amount, user: tx.user, note: tx.note || '', date: getTodayISO(), receipt: null };
+                if (state.cloudEnabled && typeof window.firestoreAddTx === 'function') {
+                    await window.firestoreAddTx(payload);
+                } else {
+                    state.transactions.push({ id: String(Date.now()), ...payload });
+                    saveLocalData();
+                    renderAll();
+                }
                 showToast('Transaksi berhasil diduplikat!');
             }
 
             function promptDelete(id) {
                 document.getElementById('confirmTitle').textContent = 'Hapus Transaksi?';
                 document.getElementById('confirmMessage').textContent = 'Transaksi yang dihapus tidak dapat dikembalikan.';
-                pendingConfirmCallback = () => {
-                    state.transactions = state.transactions.filter(t => t.id !== id);
-                    if (state.editingId === id) resetFormToCreateMode();
-                    saveData();
-                    renderAll();
+                pendingConfirmCallback = async () => {
+                    if (state.cloudEnabled && typeof window.firestoreDeleteTx === 'function') {
+                        await window.firestoreDeleteTx(String(id));
+                    } else {
+                        state.transactions = state.transactions.filter(t => String(t.id) !== String(id));
+                        saveLocalData();
+                        renderAll();
+                    }
+                    if (String(state.editingId) === String(id)) resetFormToCreateMode();
                     showToast('Transaksi dihapus');
                 };
                 openModal('confirmModal');
@@ -966,30 +820,30 @@
                 closeModal('dataModal');
                 if (mode === 'sample') {
                     document.getElementById('confirmTitle').textContent = 'Muat Ulang Data Contoh?';
-                    document.getElementById('confirmMessage').textContent = 'Data saat ini akan diganti dengan data contoh bawaan.';
+                    document.getElementById('confirmMessage').textContent = 'Data lokal saat ini akan diganti dengan data contoh bawaan.';
                     pendingConfirmCallback = () => {
                         state.transactions = getDefaultSampleData();
-                        saveData();
+                        saveLocalData();
                         resetFormToCreateMode();
                         renderAll();
                         showToast('Data contoh dimuat ulang!');
                     };
                 } else {
                     document.getElementById('confirmTitle').textContent = 'Kosongkan Semua Data?';
-                    document.getElementById('confirmMessage').textContent = 'Seluruh riwayat transaksi akan dihapus permanen.';
+                    document.getElementById('confirmMessage').textContent = 'Seluruh riwayat transaksi lokal akan dihapus permanen.';
                     pendingConfirmCallback = () => {
                         state.transactions = [];
-                        saveData();
+                        saveLocalData();
                         resetFormToCreateMode();
                         renderAll();
-                        showToast('Semua transaksi telah dikosongkan');
+                        showToast('Semua transaksi lokal dikosongkan');
                     };
                 }
                 openModal('confirmModal');
             }
 
             function viewReceipt(id) {
-                const tx = state.transactions.find(t => t.id === id);
+                const tx = state.transactions.find(t => String(t.id) === String(id));
                 if (!tx || !tx.receipt) return;
                 document.getElementById('receiptModalImg').src = tx.receipt;
                 const dl = document.getElementById('btnDownloadReceipt');
@@ -1000,23 +854,11 @@
 
             function exportToCSV() {
                 const data = getTransactionsByPeriod();
-                if (data.length === 0) {
-                    showToast('Tidak ada data untuk diekspor');
-                    return;
-                }
+                if (!data.length) { showToast('Tidak ada data untuk diekspor'); return; }
                 const headers = ['Tanggal', 'Tipe', 'Pengguna', 'Nominal', 'Catatan'];
-                const rows = data
-                    .slice()
-                    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-                    .map(tx => [
-                        tx.date,
-                        tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
-                        tx.user,
-                        tx.amount,
-                        `"${(tx.note || '').replace(/"/g, '""')}"`
-                    ]);
-                const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const rows = data.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+                    .map(tx => [tx.date, tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran', tx.user, tx.amount, `"${(tx.note || '').replace(/"/g, '""')}"`]);
+                const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(blob);
                 link.download = `catatuang-${state.filterPeriod}.csv`;
@@ -1046,34 +888,37 @@
                 renderTransactionList();
             }
 
-            // Pasang seluruh Event Listener dengan aman di dalam DOMContentLoaded
+            // Bridge untuk sinkronisasi Firestore realtime
+            window.__catatuangSetRemoteTransactions = function (remoteRows) {
+                state.cloudEnabled = true;
+                state.transactions = remoteRows;
+                saveLocalData();
+                renderAll();
+                const statusEl = document.getElementById('syncStatusText');
+                if (statusEl) statusEl.textContent = 'Sinkron Online (Firestore)';
+            };
+
+            window.__catatuangSetSyncStatus = function (msg) {
+                const statusEl = document.getElementById('syncStatusText');
+                if (statusEl) statusEl.textContent = msg;
+            };
+
             document.addEventListener('DOMContentLoaded', () => {
-                loadData();
+                loadLocalData();
                 document.getElementById('dateInput').value = getTodayISO();
                 updateTypeToggleUI();
                 renderAll();
 
-                // Tombol Header
                 document.getElementById('btnPrint').addEventListener('click', () => window.print());
                 document.getElementById('btnOpenDataModal').addEventListener('click', () => openModal('dataModal'));
+                document.getElementById('typeExpenseBtn').addEventListener('click', () => { state.currentType = 'expense'; updateTypeToggleUI(); });
+                document.getElementById('typeIncomeBtn').addEventListener('click', () => { state.currentType = 'income'; updateTypeToggleUI(); });
 
-                // Tombol Toggle Tipe (+ Pemasukan / - Pengeluaran)
-                document.getElementById('typeExpenseBtn').addEventListener('click', () => {
-                    state.currentType = 'expense';
-                    updateTypeToggleUI();
-                });
-                document.getElementById('typeIncomeBtn').addEventListener('click', () => {
-                    state.currentType = 'income';
-                    updateTypeToggleUI();
-                });
-
-                // Format Otomatis Input Nominal
                 document.getElementById('amountInput').addEventListener('input', (e) => {
                     const raw = parseNumberFromInput(e.target.value);
                     e.target.value = raw > 0 ? new Intl.NumberFormat('id-ID').format(raw) : '';
                 });
 
-                // Upload & Kompresi Foto Struk
                 document.getElementById('receiptInput').addEventListener('change', (e) => {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -1082,17 +927,12 @@
                         const img = new Image();
                         img.onload = () => {
                             const canvas = document.createElement('canvas');
-                            const MAX_W = 800;
-                            let w = img.width;
-                            let h = img.height;
-                            if (w > MAX_W) {
-                                h = Math.round((h * MAX_W) / w);
-                                w = MAX_W;
-                            }
-                            canvas.width = w;
-                            canvas.height = h;
+                            const MAX_W = 600;
+                            let w = img.width, h = img.height;
+                            if (w > MAX_W) { h = Math.round((h * MAX_W) / w); w = MAX_W; }
+                            canvas.width = w; canvas.height = h;
                             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                            state.currentReceiptBase64 = canvas.toDataURL('image/jpeg', 0.65);
+                            state.currentReceiptBase64 = canvas.toDataURL('image/jpeg', 0.55);
                             document.getElementById('receiptPreviewImg').src = state.currentReceiptBase64;
                             document.getElementById('receiptPreviewWrapper').classList.remove('hidden');
                             document.getElementById('receiptLabelText').textContent = 'Ganti Foto Struk';
@@ -1109,74 +949,64 @@
                     document.getElementById('receiptLabelText').textContent = 'Pilih / Ambil Foto Struk';
                 });
 
-                // Submit Form Transaksi
-                document.getElementById('transactionForm').addEventListener('submit', (e) => {
+                document.getElementById('transactionForm').addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const amount = parseNumberFromInput(document.getElementById('amountInput').value);
-                    if (amount <= 0) {
-                        showToast('Masukkan nominal lebih dari 0');
-                        return;
-                    }
+                    if (amount <= 0) { showToast('Masukkan nominal lebih dari 0'); return; }
                     const dateVal = document.getElementById('dateInput').value || getTodayISO();
                     const noteVal = document.getElementById('noteInput').value.trim();
 
-                    if (state.editingId !== null) {
-                        const idx = state.transactions.findIndex(t => t.id === state.editingId);
-                        if (idx !== -1) {
-                            state.transactions[idx] = {
-                                ...state.transactions[idx],
-                                type: state.currentType,
-                                amount,
-                                user: state.selectedUser,
-                                note: noteVal,
-                                date: dateVal,
-                                receipt: state.currentReceiptBase64
-                            };
+                    // Hindari menyimpan base64 besar ke Firestore jika melebihi batas dokumen
+                    const safeReceipt = (state.currentReceiptBase64 && state.currentReceiptBase64.length < 350000)
+                        ? state.currentReceiptBase64 : null;
+                    if (state.currentReceiptBase64 && !safeReceipt) {
+                        showToast('Foto struk terlalu besar untuk Firestore, disimpan tanpa foto');
+                    }
+
+                    const payload = {
+                        type: state.currentType,
+                        amount,
+                        user: state.selectedUser,
+                        note: noteVal,
+                        date: dateVal,
+                        txDate: dateVal,
+                        receipt: safeReceipt
+                    };
+
+                    try {
+                        if (state.editingId !== null) {
+                            if (state.cloudEnabled && typeof window.firestoreUpdateTx === 'function') {
+                                await window.firestoreUpdateTx(String(state.editingId), payload);
+                            } else {
+                                const idx = state.transactions.findIndex(t => String(t.id) === String(state.editingId));
+                                if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...payload };
+                                saveLocalData();
+                                renderAll();
+                            }
+                            showToast('Transaksi berhasil diperbarui!');
+                        } else {
+                            if (state.cloudEnabled && typeof window.firestoreAddTx === 'function') {
+                                await window.firestoreAddTx(payload);
+                            } else {
+                                state.transactions.push({ id: String(Date.now()), ...payload });
+                                saveLocalData();
+                                renderAll();
+                            }
+                            showToast('Transaksi berhasil disimpan!');
                         }
-                        saveData();
                         resetFormToCreateMode();
-                        renderAll();
-                        showToast('Transaksi berhasil diperbarui!');
-                    } else {
-                        state.transactions.push({
-                            id: Date.now(),
-                            type: state.currentType,
-                            amount,
-                            user: state.selectedUser,
-                            note: noteVal,
-                            date: dateVal,
-                            receipt: state.currentReceiptBase64
-                        });
-                        saveData();
-                        resetFormToCreateMode();
-                        renderAll();
-                        showToast('Transaksi berhasil disimpan!');
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Gagal menyimpan ke Firestore');
                     }
                 });
 
                 document.getElementById('btnCancelEdit').addEventListener('click', resetFormToCreateMode);
+                document.getElementById('chartTabExpense').addEventListener('click', () => { state.chartType = 'expense'; renderPieChart(); });
+                document.getElementById('chartTabIncome').addEventListener('click', () => { state.chartType = 'income'; renderPieChart(); });
+                document.getElementById('periodFilter').addEventListener('change', (e) => { state.filterPeriod = e.target.value; renderAll(); });
+                document.getElementById('sortOrder').addEventListener('change', (e) => { state.sortOrder = e.target.value; renderTransactionList(); });
 
-                // Tab Diagram Lingkaran (Persentase Pengeluaran & Persentase Pemasukan)
-                document.getElementById('chartTabExpense').addEventListener('click', () => {
-                    state.chartType = 'expense';
-                    renderPieChart();
-                });
-                document.getElementById('chartTabIncome').addEventListener('click', () => {
-                    state.chartType = 'income';
-                    renderPieChart();
-                });
-
-                // Filter Periode & Urutan
-                document.getElementById('periodFilter').addEventListener('change', (e) => {
-                    state.filterPeriod = e.target.value;
-                    renderAll();
-                });
-                document.getElementById('sortOrder').addEventListener('change', (e) => {
-                    state.sortOrder = e.target.value;
-                    renderTransactionList();
-                });
-
-                // Pencarian
                 const searchInput = document.getElementById('searchInput');
                 const btnClearSearch = document.getElementById('btnClearSearch');
                 searchInput.addEventListener('input', (e) => {
@@ -1185,21 +1015,17 @@
                     renderTransactionList();
                 });
                 btnClearSearch.addEventListener('click', () => {
-                    searchInput.value = '';
-                    state.searchQuery = '';
+                    searchInput.value = ''; state.searchQuery = '';
                     btnClearSearch.classList.add('hidden');
                     renderTransactionList();
                 });
 
-                // Modal Data
                 document.getElementById('btnCloseDataModal').addEventListener('click', () => closeModal('dataModal'));
                 document.getElementById('btnExportCSV').addEventListener('click', exportToCSV);
                 document.getElementById('btnBackupJSON').addEventListener('click', backupToJSON);
                 document.getElementById('btnResetSample').addEventListener('click', () => promptReset('sample'));
                 document.getElementById('btnResetEmpty').addEventListener('click', () => promptReset('empty'));
-                document.getElementById('dataModal').addEventListener('click', (e) => {
-                    if (e.target === e.currentTarget) closeModal('dataModal');
-                });
+                document.getElementById('dataModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('dataModal'); });
 
                 document.getElementById('restoreJsonInput').addEventListener('change', (e) => {
                     const file = e.target.files[0];
@@ -1210,89 +1036,81 @@
                             const parsed = JSON.parse(ev.target.result);
                             if (Array.isArray(parsed.transactions)) {
                                 state.transactions = parsed.transactions;
-                                saveData();
+                                saveLocalData();
                                 renderAll();
                                 closeModal('dataModal');
-                                showToast('Data berhasil dipulihkan!');
-                            } else {
-                                showToast('Format file JSON tidak valid');
-                            }
-                        } catch {
-                            showToast('Gagal membaca file JSON');
-                        }
+                                showToast('Data lokal dipulihkan!');
+                            } else showToast('Format file JSON tidak valid');
+                        } catch { showToast('Gagal membaca file JSON'); }
                     };
                     reader.readAsText(file);
                     e.target.value = '';
                 });
 
-                // Modal Konfirmasi
-                document.getElementById('btnCancelConfirm').addEventListener('click', () => {
-                    pendingConfirmCallback = null;
-                    closeModal('confirmModal');
-                });
-                document.getElementById('btnConfirmAction').addEventListener('click', () => {
-                    if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
+                document.getElementById('btnCancelConfirm').addEventListener('click', () => { pendingConfirmCallback = null; closeModal('confirmModal'); });
+                document.getElementById('btnConfirmAction').addEventListener('click', async () => {
+                    if (typeof pendingConfirmCallback === 'function') await pendingConfirmCallback();
                     pendingConfirmCallback = null;
                     closeModal('confirmModal');
                 });
                 document.getElementById('confirmModal').addEventListener('click', (e) => {
-                    if (e.target === e.currentTarget) {
-                        pendingConfirmCallback = null;
-                        closeModal('confirmModal');
-                    }
+                    if (e.target === e.currentTarget) { pendingConfirmCallback = null; closeModal('confirmModal'); }
                 });
 
-                // Modal Struk
                 document.getElementById('btnCloseReceiptX').addEventListener('click', () => closeModal('receiptModal'));
                 document.getElementById('btnCloseReceiptBtn').addEventListener('click', () => closeModal('receiptModal'));
-                document.getElementById('receiptModal').addEventListener('click', (e) => {
-                    if (e.target === e.currentTarget) closeModal('receiptModal');
-                });
+                document.getElementById('receiptModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('receiptModal'); });
             });
         })();
+    </script>
+
     <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    updateDoc,
-    deleteDoc,
-    doc,
-    query,
-    orderBy,
-    onSnapshot,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, updateDoc, deleteDoc,
+            doc, query, orderBy, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCq8prMKo4CxvdEGpjd8eh0bQNWrpNMCss",
-    authDomain: "catatuang-123.firebaseapp.com",
-    projectId: "catatuang-123",
-    storageBucket: "catatuang-123.firebasestorage.app",
-    messagingSenderId: "212981885261",
-    appId: "1:212981885261:web:e3c9a0222f3532c9696f04"
-  };
+        const firebaseConfig = {
+            apiKey: "AIzaSyCq8prMKo4CxvdEGpjd8eh0bQNWrpNMCss",
+            authDomain: "catatuang-123.firebaseapp.com",
+            projectId: "catatuang-123",
+            storageBucket: "catatuang-123.firebasestorage.app",
+            messagingSenderId: "212981885261",
+            appId: "1:212981885261:web:e3c9a0222f3532c9696f04"
+        };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const txCol = collection(db, "transactions");
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const txCol = collection(db, "transactions");
 
-  // Dengarkan perubahan realtime antar-HP
-  const q = query(txCol, orderBy("createdAt", "desc"));
-  onSnapshot(q, (snap) => {
-    const transactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    transactions.sort((a, b) => String(b.txDate || "").localeCompare(String(a.txDate || "")));
-    renderAll(transactions); // sesuaikan dengan nama fungsi render di index.html kamu
-  }, (err) => {
-    console.error("Firestore error:", err);
-  });
+        const q = query(txCol, orderBy("createdAt", "desc"));
+        onSnapshot(q, (snap) => {
+            const rows = snap.docs.map((d) => {
+                const data = d.data();
+                return {
+                    id: d.id,
+                    type: data.type === "income" ? "income" : "expense",
+                    amount: Number(data.amount) || 0,
+                    user: data.user || "Farah",
+                    note: data.note || "",
+                    date: data.date || data.txDate || "",
+                    receipt: data.receipt || null
+                };
+            });
+            if (typeof window.__catatuangSetRemoteTransactions === "function") {
+                window.__catatuangSetRemoteTransactions(rows);
+            }
+        }, (err) => {
+            console.error("Firestore error:", err);
+            if (typeof window.__catatuangSetSyncStatus === "function") {
+                window.__catatuangSetSyncStatus("Mode Lokal (Cek Rules Firestore)");
+            }
+        });
 
-  // Hubungkan ke form & tombol di index.html
-  window.firestoreAddTx = (payload) => addDoc(txCol, { ...payload, createdAt: serverTimestamp() });
-  window.firestoreUpdateTx = (id, payload) => updateDoc(doc(db, "transactions", id), payload);
-  window.firestoreDeleteTx = (id) => deleteDoc(doc(db, "transactions", id));
-</script>
-
+        window.firestoreAddTx = (payload) => addDoc(txCol, { ...payload, createdAt: serverTimestamp() });
+        window.firestoreUpdateTx = (id, payload) => updateDoc(doc(db, "transactions", id), payload);
+        window.firestoreDeleteTx = (id) => deleteDoc(doc(db, "transactions", id));
+    </script>
 </body>
 </html>
