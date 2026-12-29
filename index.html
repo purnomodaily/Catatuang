@@ -1250,6 +1250,49 @@
                 });
             });
         })();
-    </script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    query,
+    orderBy,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCq8prMKo4CxvdEGpjd8eh0bQNWrpNMCss",
+    authDomain: "catatuang-123.firebaseapp.com",
+    projectId: "catatuang-123",
+    storageBucket: "catatuang-123.firebasestorage.app",
+    messagingSenderId: "212981885261",
+    appId: "1:212981885261:web:e3c9a0222f3532c9696f04"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const txCol = collection(db, "transactions");
+
+  // Dengarkan perubahan realtime antar-HP
+  const q = query(txCol, orderBy("createdAt", "desc"));
+  onSnapshot(q, (snap) => {
+    const transactions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    transactions.sort((a, b) => String(b.txDate || "").localeCompare(String(a.txDate || "")));
+    renderAll(transactions); // sesuaikan dengan nama fungsi render di index.html kamu
+  }, (err) => {
+    console.error("Firestore error:", err);
+  });
+
+  // Hubungkan ke form & tombol di index.html
+  window.firestoreAddTx = (payload) => addDoc(txCol, { ...payload, createdAt: serverTimestamp() });
+  window.firestoreUpdateTx = (id, payload) => updateDoc(doc(db, "transactions", id), payload);
+  window.firestoreDeleteTx = (id) => deleteDoc(doc(db, "transactions", id));
+</script>
+
 </body>
 </html>
