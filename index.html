@@ -678,13 +678,15 @@
         import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
         const firebaseConfig = {
-            apiKey: "AIzaSyCq8prMKo4CxvdEGpjd8eh0bQNWrpNMCss",
+            apiKey: "AIzaSyCq8prMKo4cXvdEGpjd8eh0bQNWrpNMCss",
             authDomain: "catatuang-123.firebaseapp.com",
             projectId: "catatuang-123",
             storageBucket: "catatuang-123.firebasestorage.app",
             messagingSenderId: "212981885261",
-            appId: "1:212981885261:web:e3c9a0222f3532c9696f04"
+            appId: "1:212981885261:web:e3c9a0222f3532c9696f04",
+            measurementId: "G-NNNC8CWG83"
         };
 
         const app = initializeApp(firebaseConfig);
